@@ -87,7 +87,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
  .directory-row h2 { margin: 0; }
  .directory-row p { margin: 0 0 4px; }
  .area-directory > .panel-heading { font-size: 29px; line-height: 1.25; }
- .mobile-menu a { display: block; text-decoration: none; color: var(--ink); padding: 12px; }
  .returning-dashboard-grid { gap: 20px 10px; }
  .returning-dashboard-grid strong { font-size: 22px; }
 }

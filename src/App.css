@@ -2386,7 +2386,12 @@ main {
   box-shadow: none;
 }
 
-.mobile-menu button {
+.mobile-menu button,
+.mobile-menu a,
+.mobile-menu a:visited {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
   width: 100%;
   min-height: 46px;
   padding: 0 12px;
@@ -2399,7 +2404,9 @@ main {
 }
 
 .mobile-menu button:hover,
-.mobile-menu button:focus-visible {
+.mobile-menu a:hover,
+.mobile-menu button:focus-visible,
+.mobile-menu a:focus-visible {
   background: #F2EFE6;
 }
 
