@@ -203,3 +203,24 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .daily-followup { padding: 16px 0; }
 .daily-save-error { color: #8a3428; font-size: 13px; line-height: 1.7; }
 @media (max-width: 760px) { .daily-technical { padding: 22px 18px; } .daily-heading { flex-wrap: wrap; } .daily-heading h2 { font-size: 30px; } .daily-technical h3 { font-size: 18px; } .daily-actions button { width: 100%; } }
+.ai-workflow > h1 { font: 400 clamp(30px, 3vw, 42px)/1.25 var(--display-font); }
+.ai-workflow section { margin: 32px 0; padding-top: 24px; border-top: 1px solid var(--quiet-rule); }
+.ai-workflow h2 { font-size: 21px; font-weight: 500; line-height: 1.5; }
+.ai-workflow p, .ai-workflow dd { font-size: 15px; line-height: 1.85; }
+.ai-workflow .ai-local-note { font-size: 12px; line-height: 1.8; color: var(--muted); }
+.ai-source-pack { margin: 20px 0; }
+.ai-source-pack > div { padding: 16px 0; border-bottom: 1px solid var(--quiet-rule); }
+.ai-source-pack dt { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.ai-source-pack dd { margin: 0; }
+.ai-workflow textarea { display: block; width: 100%; resize: vertical; padding: 14px; margin: 12px 0; font: inherit; font-size: 14px; line-height: 1.8; color: var(--ink); background: var(--paper); border: 1px solid #858f84; border-radius: 2px; }
+.ai-workflow .ai-prompt { font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace; font-size: 12px; }
+.ai-workflow label { font-size: 14px; line-height: 1.7; }
+.ai-claim { margin: 24px 0; border: 1px solid var(--quiet-rule); padding: 16px; min-width: 0; }
+.ai-claim legend { padding: 0 6px; font-size: 15px; font-weight: 500; line-height: 1.7; max-width: 100%; }
+.ai-review-options { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+.ai-review-options label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.ai-review-options input { width: 18px; height: 18px; accent-color: var(--green); }
+.ai-workflow .ai-claim-feedback { border-top: 1px solid var(--quiet-rule); padding-top: 12px; font-size: 13px; }
+.ai-workflow details { padding: 14px 0; font-size: 14px; line-height: 1.8; }
+.ai-workflow summary { cursor: pointer; color: var(--green); }
+@media (max-width: 760px) { .ai-workflow .lesson-actions { flex-wrap: wrap; gap: 12px; } .ai-workflow .lesson-actions button { width: 100%; white-space: normal; } .ai-claim { padding: 12px; } }

@@ -115,3 +115,16 @@ test('practice mode never forwards student questions or conversation to the mode
   assert.equal(env.calls[0].input.messages.length, 2)
   assert.match(env.calls[0].input.messages[1].content, /different made-up example/)
 })
+
+test('AI workflow review uses hint-only context without forwarding draft text or hidden review keys', async () => {
+ const lesson = lessons.find(item => item.id === 'ai-company-research')
+ const stepIndex = lesson.steps.findIndex(step => step.type === 'ai-workflow')
+ const context = lessonContext(lesson.id, stepIndex, '')
+ assert.equal(context.hintOnly, true)
+ assert.ok(!context.text.includes('Northstar has 95% customer retention and fully recurring service revenue.'))
+ assert.ok(!/"usable"|sampleHandoff|"claims"/.test(context.text))
+ const env = environment()
+ const result = await worker.fetch(request({ ...body, lessonId: lesson.id, stepIndex, message: 'PRIVATE WORKFLOW HANDOFF', history: [] }), env)
+ assert.equal(result.status, 200)
+ assert.ok(!JSON.stringify(env.calls).includes('PRIVATE WORKFLOW HANDOFF'))
+})

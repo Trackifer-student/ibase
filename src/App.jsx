@@ -1,3 +1,4 @@
+import AIWorkflow from './components/AIWorkflow'
 import DailyTechnical from './components/DailyTechnical'
 import StudyRewards from './components/StudyRewards'
 import { availableTheme } from './utils/studyRewards.js'
@@ -1309,8 +1310,10 @@ function App() {
             <p>Read each step and use the button below to continue. Try the questions and check the feedback. Notes saves your own reminders. Click highlighted terms for a definition.</p>
             <p>At the end, choose Next lesson or Back to module to save completion. Completed lessons and notes stay in this browser; unfinished lessons restore your saved step and draft answers. Feedback is checked again when you return.</p>
           </details>}
+          {step.type === 'ai-workflow' && <AIWorkflow key={activeLesson.id} caseId={step.caseId} onBack={() => changeLessonStep(lessonStep - 1)} onContinue={() => changeLessonStep(lessonStep + 1)} />}
           {step.type === 'model-repair' && <ModelRepair onBack={() => changeLessonStep(lessonStep - 1)} onContinue={() => changeLessonStep(lessonStep + 1)} />}
           {step.type === 'statement-workshop' && <StatementWorkshop key={activeLesson.id} lessonId={activeLesson.id} onSaveSnapshot={text => updateCurrentNote(`${notes[activeLesson.id] || ''}\n\n${text}`.trimStart())} onBack={() => changeLessonStep(lessonStep - 1)} onContinue={() => changeLessonStep(lessonStep + 1)} />}
+          {lessonStep === 0 && activeLesson.steps.some(item => item.type === 'ai-workflow') && <div className="lesson-card case-shortcut"><p>Try the analyst assignment with a source pack, prompt template and simulated AI draft.</p><button className="secondary-button" onClick={() => changeLessonStep(activeLesson.steps.findIndex(item => item.type === 'ai-workflow'))}>Open analyst workflow lab</button></div>}
           {lessonStep === 0 && activeLesson.steps.some(item => item.type === 'statement-workshop') && <div className="lesson-card case-shortcut"><p>Apply this lesson to Northstar Equipment and a real company’s statements.</p><button className="secondary-button" onClick={() => changeLessonStep(activeLesson.steps.findIndex(item => item.type === 'statement-workshop'))}>Open statement workshop</button></div>}
           {draftError && <p role="alert">{draftError}</p>}
           {/* INTRO */}
@@ -2845,10 +2848,10 @@ function App() {
         <section className="ai-course-page">
           <p className="eyebrow">AI FOR BANKING</p>
 
-          <h1>Learn to use AI in banking.</h1>
+          <h1>Practice the work behind banking deliverables.</h1>
 
           <p className="page-intro">
-            {aiBankingModule.lessons.length} lessons on using artificial intelligence for research, spreadsheets, and presentations. Learn how to ask useful questions, check the results, and protect confidential information. New to finance? Start with the main courses first.
+            {aiBankingModule.lessons.length} analyst workflows with fictional source packs, copyable prompts, draft-review exercises and handoff examples. Practice company profiles, comparable screens, filing extraction, debt schedules, DCF checks, pitchbooks and diligence. These labs run without a paid AI service. Learn the accounting and valuation foundations alongside them.
           </p>
 
           <div className="ai-course-actions">

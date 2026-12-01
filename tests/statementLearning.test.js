@@ -230,3 +230,42 @@ test('daily response restores only for the matching day and benchmark and stays 
   const merged = mergeProgress({ 'ibase-activity-drafts': saved }, {})
   assert.equal(readDraft('daily-technical', { getItem: key => merged[key] }).answer, 'My explanation')
 })
+
+import { aiWorkflowCases, aiCaseSignature, reviewAIClaims, restoreAIWorkflow } from '../src/data/ai/workflows.js'
+test('all nine AI lessons preserve routes and provide a complete analyst review exercise', () => {
+  assert.equal(Object.keys(aiWorkflowCases).length, 9)
+  assert.deepEqual(aiBankingModule.lessons.map(lesson => lesson.id).sort(), Object.keys(aiWorkflowCases).sort())
+  for (const lesson of aiBankingModule.lessons) {
+    const pack = aiWorkflowCases[lesson.id]
+    assert.equal(lesson.steps.filter(step => step.type === 'ai-workflow').length, 1)
+    assert.equal(lesson.steps.find(step => step.type === 'ai-workflow').caseId, lesson.id)
+    assert.equal(lesson.steps.at(-1).type, 'complete')
+    assert.ok(pack.sources.length >= 3 && pack.prompt.length > 250 && pack.sampleHandoff.length > 100)
+    assert.equal(pack.claims.length, 4)
+    assert.ok(pack.claims.some(claim => claim.usable) && pack.claims.some(claim => !claim.usable))
+    assert.ok(reviewAIClaims(pack, pack.claims.map(claim => claim.usable ? 'use' : 'revise')).every(row => row.correct))
+    assert.ok(reviewAIClaims(pack, []).every(row => !row.correct))
+  }
+})
+test('AI review drafts restore only matching evidence and remain backup/merge compatible', () => {
+ const pack = aiWorkflowCases['ai-excel']
+ const payload = { signature: aiCaseSignature(pack), decisions: ['use', 'revise', 'revise', 'use'], checked: true, handoff: 'Cash floor and debt cap tested.' }
+ assert.equal(restoreAIWorkflow(pack, payload).handoff, payload.handoff)
+ assert.equal(restoreAIWorkflow(pack, payload).checked, true)
+ assert.equal(restoreAIWorkflow({ ...pack, sources: [...pack.sources, ['New', 'Changed assumptions']] }, payload).checked, false)
+ assert.equal(restoreAIWorkflow(pack, { ...payload, decisions: ['bogus'] }).checked, false)
+ const raw = JSON.stringify({ 'ai-workflow:ai-excel': JSON.stringify({ updatedAt: 42, payload }) })
+ assert.ok(validSavedValue('ibase-activity-drafts', JSON.parse(raw)))
+ const merged = mergeProgress({ 'ibase-activity-drafts': raw }, {})
+ assert.equal(readDraft('ai-workflow:ai-excel', { getItem: key => merged[key] }).handoff, payload.handoff)
+})
+test('AI training calculations independently reconcile financial periods, debt caps, DCF and equity claims', () => {
+ assert.equal(1000 - 450 + 520, 1070)
+ const repayment = (cash, minimum, debt) => Math.min(Math.max(cash - minimum, 0), debt)
+ assert.deepEqual([[40,15,18],[15,15,18],[10,15,18],[40,15,0]].map(values => repayment(...values)), [18,0,0,0])
+ const terminal = 50 * 1.02 / (.10 - .02)
+ const equity = 200 + terminal / 1.1 ** 5 - 100 + 20
+ assert.equal(equity.toFixed(2), '515.84')
+ assert.ok(aiWorkflowCases['ai-model-checking'].claims.some(claim => claim.usable && claim.text.includes(equity.toFixed(2))))
+ assert.equal(800 - (40 + 260) - 20 - 10 + (50 - 10 - 15), 495)
+})
