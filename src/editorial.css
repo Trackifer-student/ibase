@@ -180,3 +180,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
  .terms-document a { color: black; }
  .terms-plain { background: none; }
 }
+.policy-provider-links { padding: 0; list-style: none; border-left: 2px solid var(--quiet-rule); padding-left: 16px; }
+.policy-provider-links li { font-size: 13px; margin: 8px 0; }
+@media (min-width: 761px) { .terms-index { max-height: calc(100vh - 48px); overflow-y: auto; padding-right: 8px; } }
+@media print { .terms-index { display: none !important; } }
