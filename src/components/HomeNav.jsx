@@ -38,6 +38,7 @@ function HomeNav({ onHome, onLearn, onInterview, onAI, onVocabulary, onSearch, o
       {open && (
         <div className="mobile-menu" id="mobile-site-menu">
           <button onClick={() => run(onLearn)}>Courses</button>
+          <a href="/recruiting-plan">Recruiting plan</a>
           <button onClick={() => run(onInterview)}>Interview practice</button>
           <button onClick={() => run(onLabs)}>Modeling labs</button>
           <button onClick={() => run(onAI)}>AI for banking</button>

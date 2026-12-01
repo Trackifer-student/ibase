@@ -1,3 +1,4 @@
+import StatementPreview from './components/StatementPreview'
 import { progressStorage as localStorage } from './utils/progressStorage.js'
 import { useEffect, useState } from 'react'
 import { tracks } from './data/curriculum'
@@ -28,6 +29,7 @@ import { saveLessonNote } from './utils/lessonNotebook.js'
 import { restoreLesson, lessonSignature, writeDraft, readDraft } from './utils/activityDrafts.js'
 import './App.css'
 import './calm.css'
+import './editorial.css'
 
 function RichText({ children, onConcept }) {
   if (typeof children !== 'string') {
@@ -2893,8 +2895,8 @@ function App() {
         {!(completedCurriculumCount > 0 || xp > 0 || needsReview.length > 0 || resumeEntry) && <div className="home-opening">
           <div className="home-introduction">
             <p className="eyebrow">Free finance lessons for complete beginners</p>
-            <h1>Learn finance.<br />Understand investment banking.</h1>
-            <p className="subtitle">IBase teaches you how businesses make money and how investment bankers help companies raise money or buy other businesses. Start with the basics, then build toward job interviews and practical work skills. No finance knowledge needed.</p>
+            <h1>Understand the numbers.<br />Explain the business.</h1>
+            <p className="subtitle">Learn accounting, valuation and investment banking through explanations, worked examples and practice. Start from zero, then apply what you learn to interviews and financial models.</p>
             <div className="home-actions">
               <a className="primary-button" href={`/lesson/${lessonEntries[0].lesson.id}`} onClick={event => followLink(event, () => { startEntry(lessonEntries[0]) })}>Start your first lesson →</a>
               <a className="secondary-button" href="/learn" onClick={event => followLink(event, () => { openLearn() })}>Browse all courses</a>
@@ -2902,15 +2904,7 @@ function App() {
             <p className="access-line">Free · No account required</p>
             <p className="local-note">Progress and notes save automatically in this browser. Use the same browser and device to return to them.</p>
           </div>
-          <aside className="curriculum-preview" aria-label="Curriculum preview">
-            <h2 className="panel-heading">New here? Start with the basics.</h2><p className="beginner-caption">Take these lessons in order. Each combines an explanation, an example, and questions to try.</p>
-            {lessonEntries.slice(0, 3).map((entry, index) => <div className="preview-track" key={entry.lesson.id}>
-              <a href={`/lesson/${entry.lesson.id}`} onClick={event => followLink(event, () => startEntry(entry))}>
-                <span className="lesson-order">{index + 1}</span>{entry.lesson.title}<span aria-hidden="true">→</span>
-              </a>
-            </div>)}
-            <a className="preview-all" href="/learn" onClick={event => followLink(event, () => { openLearn() })}>See all {lessonEntries.length} lessons →</a>
-          </aside>
+          <StatementPreview onLesson={() => { const entry = allEntries.find(item => item.lesson.id === 'cash-vs-accrual'); if (entry) startEntry(entry) }} />
         </div>}
         {(completedCurriculumCount > 0 || xp > 0 || needsReview.length > 0 || resumeEntry) && (
           <section className="returning-dashboard" aria-label="Your learning dashboard">
@@ -2949,7 +2943,7 @@ function App() {
             <p className="local-note">Saved locally in this browser on this device. No account required.</p>
           </section>
         )}
-        <section className="readiness-guide"><h2>Turn learning into recruiting work</h2><a className="primary-button" href="/recruiting-plan" onClick={event => followLink(event, () => setPage('recruiting-plan'))}>Open the sophomore recruiting plan →</a><p>Completion records lessons finished. Quiz performance checks sampled answers. Interview rubrics are self-assessments. Worksheet checks test entered figures; lab completion is self-reported, not workbook validation. None alone certifies interview or analyst readiness.</p></section>
+        <section className="readiness-guide"><div><p className="eyebrow">Alongside your studies</p><h2>Put recruiting on the calendar.</h2></div><a className="primary-button" href="/recruiting-plan" onClick={event => followLink(event, () => setPage('recruiting-plan'))}>Open the sophomore recruiting plan →</a><p>Work on technicals, your resume, networking and applications in parallel, with concrete weekly outputs. Your study record tracks practice; completion alone does not certify interview readiness.</p></section>
         <details className="getting-started">
           <summary>How does learning on IBase work?</summary>
           <ol>
@@ -2957,16 +2951,16 @@ function App() {
             <li><strong>Finish the lesson.</strong> Use the final Next lesson or Back to module button to record completion and earn 50 learning points (XP).</li>
             <li><strong>Come back and review.</strong> Use Continue on the homepage for your next unfinished lesson. Open Review to revisit concepts that need practice.</li>
           </ol>
-          <p>Notes, scores, and completed lessons stay in this browser on this device. They do not sync to another device, and clearing browser storage removes them.</p>
+          <p>Notes, scores and completed lessons save in this browser. Optional account sync and progress backups help you keep them across devices. Clearing browser storage can remove unsynced work.</p>
         </details>
         <section className="area-directory" aria-label="Learning areas">
-          <h2 className="panel-heading">What would you like to do?</h2>
+          <h2 className="panel-heading">Four ways to put finance into practice.</h2>
           {[['ledger', '01', 'Learn the basics', 'Start here if finance is new to you. Follow courses on businesses, money, and financial statements, then move on to banking and job skills.', '/learn', openLearn, 'Browse courses'],
             ['practice', '02', 'Prepare for interviews', 'Already know some finance? Try interview questions, compare your answers with examples, or practice a full mock interview.', '/interview', openInterview, 'Practice interviews'],
             ['model', '03', 'Build modeling cases', 'Practice a DCF, merger accretion and dilution, and an LBO in a spreadsheet. Download a starter file, build it yourself, then check your work.', '/labs', openLabs, 'Open modeling labs'],
             ['tools', '04', 'Explore AI for banking', 'Learn how artificial intelligence can help with research and everyday banking tasks, and how to check its work. A useful next step after the basics.', '/ai', openAI, 'Explore AI lessons']].map(([, code, title, body, href, action, label]) =>
               <div className="directory-row" key={code}>
-                <h2>{title}</h2><p>{body}</p><a href={href} onClick={event => followLink(event, () => { action() })}>{label} →</a></div>)}
+                <h2><span className="directory-number">{code}</span>{title}</h2><p>{body}</p><a href={href} onClick={event => followLink(event, () => { action() })}>{label} →</a></div>)}
         </section>
 
       </section>
