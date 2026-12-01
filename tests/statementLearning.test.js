@@ -198,3 +198,35 @@ test('deal-break keys match independent finance reasoning', () => {
   assert.equal(dealBreaks[2].options[dealBreaks[2].correct], 'Lowers it')
   assert.equal(dealBreaks[3].options[dealBreaks[3].correct], 'Cash falls; equipment rises')
 })
+
+import { localStudyDay, studyDayOrdinal, technicalRotation, dailyTechnicalBank, questionForStudyDay, dailySignature, restoreDailyAttempt } from '../src/utils/dailyTechnical.js'
+test('daily technical rotates through technical topics without repeats and handles local calendar boundaries', () => {
+  assert.equal(localStudyDay(new Date(2026, 11, 1, 23, 59)), '2026-12-01')
+  assert.equal(localStudyDay(new Date(2026, 11, 2, 0, 0)), '2026-12-02')
+  assert.equal(studyDayOrdinal('2026-03-09') - studyDayOrdinal('2026-03-08'), 1)
+  assert.equal(studyDayOrdinal('2026-02-30'), null)
+  assert.equal(questionForStudyDay('invalid'), null)
+  assert.equal(questionForStudyDay('2026-12-01', []), null)
+  assert.ok(dailyTechnicalBank.length > 50)
+  assert.ok(dailyTechnicalBank.every(question => question.category !== 'Behavioral' && question.strongAnswer && question.keyPoints.length))
+  assert.equal(new Set(dailyTechnicalBank.map(question => question.id)).size, dailyTechnicalBank.length)
+  assert.notEqual(questionForStudyDay('2026-12-01').category, questionForStudyDay('2026-12-02').category)
+  const seen = new Set(Array.from({ length: dailyTechnicalBank.length }, (_, index) => {
+    const day = new Date(Date.UTC(2026, 11, 1 + index)).toISOString().slice(0, 10)
+    return questionForStudyDay(day).id
+  }))
+  assert.equal(seen.size, dailyTechnicalBank.length)
+  assert.equal(questionForStudyDay('2026-12-01').id, questionForStudyDay('2026-12-01').id)
+  assert.deepEqual(technicalRotation([...dailyTechnicalBank].reverse()).map(question => question.id), dailyTechnicalBank.map(question => question.id))
+})
+test('daily response restores only for the matching day and benchmark and stays backup compatible', () => {
+  const question = questionForStudyDay('2026-12-01')
+  const payload = { day: '2026-12-01', signature: dailySignature(question), answer: 'My explanation', revealed: true }
+  assert.deepEqual(restoreDailyAttempt(question, payload.day, payload), { answer: 'My explanation', revealed: true })
+  assert.equal(restoreDailyAttempt(question, '2026-12-02', payload).answer, '')
+  assert.equal(restoreDailyAttempt({ ...question, strongAnswer: 'Revised explanation' }, payload.day, payload).answer, '')
+  const saved = JSON.stringify({ 'daily-technical': JSON.stringify({ updatedAt: 10, payload }) })
+  assert.ok(validSavedValue('ibase-activity-drafts', JSON.parse(saved)))
+  const merged = mergeProgress({ 'ibase-activity-drafts': saved }, {})
+  assert.equal(readDraft('daily-technical', { getItem: key => merged[key] }).answer, 'My explanation')
+})
