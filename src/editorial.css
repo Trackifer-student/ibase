@@ -137,3 +137,46 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .finish-moment p { margin: 0; font-size: 14px; line-height: 1.8; }
 @media (max-width: 760px) { .study-rewards { grid-template-columns: 1fr; gap: 20px; } .rewards-intro > p:last-child { max-width: none; } .deal-break summary span { display: block; margin: 8px 0 0 18px; } .reward-total { align-items: start; } }
 :root[data-desk-theme] .primary-button:hover { background: var(--green); filter: brightness(.9); }
+.terms-page { width: min(1120px, calc(100% - 48px)); margin: 40px auto 90px; }
+.terms-page > h1 { font: 400 clamp(36px, 5vw, 56px)/1.15 var(--display-font); letter-spacing: -1.5px; margin-bottom: 24px; }
+.terms-overview { max-width: 760px; margin-bottom: 42px; }
+.legal-intro { font-size: 20px; line-height: 1.65; }
+.terms-overview > p:nth-child(2) { font-size: 12px; color: var(--muted); }
+.terms-plain { padding: 20px 24px; background: var(--panel); font-size: 14px; line-height: 1.8; border-left: 2px solid var(--green); }
+.terms-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 64px; align-items: start; }
+.terms-index { position: sticky; top: 24px; border-top: 1px solid var(--quiet-rule); padding-top: 18px; }
+.terms-index h2 { font-size: 13px; font-weight: 600; margin-top: 0; }
+.terms-index ol { padding-left: 20px; margin: 18px 0 24px; }
+.terms-index li { margin: 12px 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
+.terms-index a { color: var(--ink); text-decoration: none; }
+.terms-index a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.terms-index > a, .terms-index > button { display: block; margin: 14px 0; color: var(--green); font-size: 12px; }
+.terms-index > button { padding: 10px 12px; min-height: 44px; background: transparent; border: 1px solid var(--quiet-rule); }
+.terms-document { max-width: 760px; margin: 0; }
+.terms-document section { scroll-margin-top: 24px; margin-bottom: 36px; padding-top: 24px; border-top: 1px solid var(--quiet-rule); }
+.terms-document h2 { font-size: 21px; line-height: 1.4; font-weight: 500; margin: 0 0 18px; }
+.terms-document h2 > span { color: var(--muted); }
+.terms-document p, .terms-document li { font-size: 16px; line-height: 1.9; color: var(--ink); }
+.terms-document li { margin-bottom: 14px; }
+.terms-document a { color: var(--green); overflow-wrap: anywhere; text-underline-offset: 4px; }
+@media (max-width: 760px) {
+ .terms-page { width: calc(100% - 40px); margin-top: 28px; }
+ .terms-layout { grid-template-columns: 1fr; gap: 24px; }
+ .terms-index { position: static; }
+ .terms-index ol { columns: 2; column-gap: 24px; }
+ .terms-index li { break-inside: avoid; }
+ .terms-document p, .terms-document li { font-size: 15px; }
+ .legal-intro { font-size: 18px; }
+}
+@media print {
+ body, html { background: white !important; color: black !important; }
+ .cloud-progress, .terms-page > .back-button, .terms-index, .site-footer { display: none !important; }
+ .terms-page { width: 100%; margin: 0; }
+ .terms-layout { display: block; }
+ .terms-document, .terms-overview { max-width: none; }
+ .terms-document section { break-inside: auto; }
+ .terms-document h2 { break-after: avoid; }
+ .terms-document p, .terms-document li { color: black; font-size: 10pt; line-height: 1.5; }
+ .terms-document a { color: black; }
+ .terms-plain { background: none; }
+}

@@ -1,15 +1,17 @@
+import TermsContent from './TermsContent'
+
 function LegalPage({ type, onBack }) {
   const privacy = type === 'privacy'
 
   return (
-    <section className="legal-page">
+    <section className={`legal-page ${privacy ? '' : 'terms-page'}`}>
       <button className="back-button" onClick={onBack}>
         ← Back to IBase
       </button>
 
       <p className="eyebrow">{privacy ? 'PRIVACY' : 'TERMS'}</p>
       <h1>{privacy ? 'Privacy Policy' : 'Terms and Conditions'}</h1>
-      <p className="legal-updated">Last updated October 19, 2026</p>
+      {privacy && <p className="legal-updated">Last updated October 19, 2026</p>}
 
       {privacy ? (
         <div className="legal-copy">
@@ -91,61 +93,7 @@ function LegalPage({ type, onBack }) {
           </section>
         </div>
       ) : (
-        <div className="legal-copy">
-          <section>
-            <h2>Educational purpose</h2>
-            <p>
-              IBase provides educational material about finance, investment
-              banking, recruiting, interviews, and analyst workflows. It is not
-              financial, investment, legal, tax, accounting, or career advice.
-            </p>
-          </section>
-
-          <section>
-            <h2>No guarantee of outcomes</h2>
-            <p>
-              Completing lessons, quizzes, or interview practice does not
-              guarantee an internship, job offer, investment result, or any
-              other outcome.
-            </p>
-          </section>
-
-          <section>
-            <h2>Accuracy</h2>
-            <p>
-              Reasonable effort is made to keep the material useful and
-              accurate, but finance practices, recruiting processes, market
-              conventions, and software workflows can change. Users should
-              verify important information independently.
-            </p>
-          </section>
-
-          <section>
-            <h2>Your responsibility</h2>
-            <p>
-              You are responsible for how you use the information on IBase,
-              including any decisions made in school, recruiting, work, or
-              investing.
-            </p>
-          </section>
-
-          <section>
-            <h2>Acceptable use</h2>
-            <p>
-              Do not use the site to interfere with its operation, attempt
-              unauthorized access, distribute malicious code, or misuse
-              copyrighted material.
-            </p>
-          </section>
-
-          <section>
-            <h2>Changes</h2>
-            <p>
-              These terms may be updated as the site changes. Continued use of
-              the site after an update means you accept the revised terms.
-            </p>
-          </section>
-        </div>
+        <TermsContent />
       )}
     </section>
   )
