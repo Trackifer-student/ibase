@@ -1,3 +1,4 @@
+import { aiDepth } from '../depth/aiDepth'
 import { makeLesson, moduleFromSpecs } from '../lessonFactory'
 
 const lesson = ({
@@ -186,3 +187,8 @@ export const aiBankingModule = moduleFromSpecs({
     'Research, filings, Excel, model checking, presentations, prompting, verification, and confidentiality.',
   specs: specs.map(lesson),
 })
+
+for (const lesson of aiBankingModule.lessons) {
+ const extension = aiDepth[lesson.id]
+ if (extension) lesson.steps.splice(lesson.steps.findIndex(step => ['mcq', 'fill', 'number', 'written', 'complete'].includes(step.type)), 0, extension)
+}

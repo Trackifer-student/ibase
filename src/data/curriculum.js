@@ -1,3 +1,10 @@
+import { analystDepth } from './depth/analystDepth'
+import { recruitingDepth } from './depth/recruitingDepth.js'
+import { foundationsDepth } from './depth/foundationsDepth.js'
+import { practicalDepth } from './depth/practicalDepth.js'
+import { valuationDepth } from './depth/valuationDepth.js'
+import { dealDepth } from './depth/dealDepth.js'
+import { technicalCoreDepth } from './depth/technicalCoreDepth.js'
 import { accountingLessons } from './modules/accounting'
 import { financeZeroModules } from './modules/financeZero'
 import {
@@ -1363,3 +1370,8 @@ export const tracks = [
     ],
   },
 ]
+
+for (const track of tracks) for (const module of track.modules) for (const lesson of module.lessons) {
+  const extension = technicalCoreDepth[lesson.id] || valuationDepth[lesson.id] || dealDepth[lesson.id] || practicalDepth[lesson.id] || foundationsDepth[lesson.id] || recruitingDepth[lesson.id] || analystDepth[lesson.id]
+  if (extension) lesson.steps.splice(lesson.steps.findIndex(step => ['mcq','fill','number','written','complete'].includes(step.type)), 0, extension)
+}

@@ -1,3 +1,5 @@
+import { accountingDepth } from '../depth/accountingDepth.js'
+import { taxLesson } from '../depth/taxLesson.js'
 import { statementGuides } from '../statementCase.js'
 
 export const accountingLessons = [
@@ -1943,123 +1945,7 @@ export const accountingLessons = [
     ],
   },
 
-  {
-    id: 'taxes',
-    title: 'Taxes & Deferred Taxes',
-    summary:
-      'Separate accounting tax expense from cash taxes and understand why timing differences create deferred taxes.',
-    concepts: ['taxExpense', 'deferredTax', 'netIncome', 'depreciation'],
-    prerequisites: ['netIncome', 'depreciation', 'cashFlowStatement'],
-    steps: [
-      {
-        type: 'intro',
-        eyebrow: 'BOOK TAX VS. CASH TAX',
-        title: 'Tax expense and cash taxes do not always match.',
-        body:
-          'Accounting rules and tax rules can recognize the same economic item at different times. That can make reported tax expense differ from the cash actually paid to tax authorities during the period.',
-        noteTitle: 'The key idea',
-        note:
-          '[[deferredTax|Deferred taxes]] arise from timing differences between book accounting and tax accounting.',
-      },
-      {
-        type: 'teach',
-        eyebrow: 'START WITH TAX EXPENSE',
-        title: 'Tax expense helps move pre-tax income to net income.',
-        paragraphs: [
-          'A simplified income statement calculates pre-tax income before recording [[taxExpense|tax expense]].',
-          'Subtracting tax expense helps reach net income.',
-          'But the accounting tax expense does not necessarily equal the current-period cash tax payment.',
-          'Differences can come from depreciation methods, recognition timing, loss carryforwards, and many other tax rules.',
-        ],
-        calloutTitle: 'Do not assume',
-        callout:
-          'Income-statement tax expense and cash taxes paid are related, but they are not automatically identical.',
-      },
-      {
-        type: 'worked',
-        eyebrow: 'TIMING DIFFERENCE EXAMPLE',
-        title: 'Tax depreciation is faster than book depreciation.',
-        scenario:
-          'Assume a company records $20 of book depreciation but can deduct $40 for tax purposes this year.',
-        workedSteps: [
-          {
-            label: 'Book accounting',
-            text:
-              'Only $20 of depreciation reduces book pre-tax income.',
-          },
-          {
-            label: 'Tax accounting',
-            text:
-              '$40 of depreciation reduces taxable income this year.',
-          },
-          {
-            label: 'Cash taxes today',
-            text:
-              'Taxable income is lower, so current cash taxes may be lower than book tax expense would suggest.',
-          },
-          {
-            label: 'Deferred tax',
-            text:
-              'Because the difference is timing-based and may reverse later, a deferred tax balance can be created.',
-          },
-        ],
-        takeaway:
-          'Deferred taxes often reflect “different timing now, reversal later” rather than a permanent free tax benefit.',
-      },
-      {
-        type: 'concept',
-        eyebrow: 'TWO BROAD TYPES',
-        title: 'Deferred tax assets and liabilities reflect future tax effects.',
-        body:
-          'You do not need every tax rule yet. Understand the direction.',
-        cards: [
-          {
-            number: 'DTA',
-            title: 'Deferred Tax Asset',
-            text:
-              'Generally represents a future tax benefit created by certain timing differences or tax attributes.',
-          },
-          {
-            number: 'DTL',
-            title: 'Deferred Tax Liability',
-            text:
-              'Generally represents future taxes expected from timing differences that reduced taxes earlier.',
-          },
-        ],
-        plainTitle: 'Use judgment',
-        plainText:
-          'The classification depends on how book and tax treatment differ and how that difference is expected to reverse.',
-      },
-      {
-        type: 'mcq',
-        eyebrow: 'CONCEPT CHECK',
-        title:
-          'What is the best reason book tax expense can differ from cash taxes paid?',
-        options: [
-          'Accounting and tax rules can recognize items at different times',
-          'Cash taxes never exist',
-          'Tax expense is always revenue',
-          'The balance sheet removes all taxes',
-        ],
-        correctIndex: 0,
-        correctTitle: 'Exactly.',
-        correctText:
-          'Different recognition timing under book and tax rules can create differences between reported tax expense and cash taxes.',
-        wrongTitle: 'Think timing differences.',
-        wrongText:
-          'Book accounting and tax accounting do not always recognize the same item in the same period.',
-        reviewConcepts: ['taxExpense', 'deferredTax'],
-      },
-      {
-        type: 'complete',
-        title: 'You now have the right intuition for deferred taxes.',
-        body:
-          'Next we move into acquisition accounting and two balance-sheet items that show up constantly in M&A: goodwill and intangible assets.',
-        takeaway:
-          'Tax expense and cash taxes can differ because book and tax rules may recognize the same economics at different times.',
-      },
-    ],
-  },
+  taxLesson,
 
   {
     id: 'goodwill-intangibles',
@@ -2382,4 +2268,9 @@ for (const lesson of accountingLessons) {
   if (!statementGuides[lesson.id]) continue
   const completeIndex = lesson.steps.findIndex(step => step.type === 'complete')
   lesson.steps.splice(completeIndex, 0, { type: 'statement-workshop', title: 'Northstar Equipment: work with the statements' })
+}
+
+for (const lesson of accountingLessons) {
+  const extension = accountingDepth[lesson.id]
+  if (extension) lesson.steps.splice(lesson.steps.findIndex(step => ['mcq', 'fill', 'number', 'written', 'statement-workshop', 'complete'].includes(step.type)), 0, ...extension)
 }

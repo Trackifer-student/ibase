@@ -24,7 +24,6 @@ import LessonAssistant from './components/LessonAssistant'
 import RecruitingPlan from './components/RecruitingPlan'
 import ModelRepair from './components/ModelRepair'
 import StatementWorkshop from './components/StatementWorkshop'
-import LessonNotebook from './components/LessonNotebook'
 import { saveLessonNote } from './utils/lessonNotebook.js'
 import { restoreLesson, lessonSignature, writeDraft, readDraft } from './utils/activityDrafts.js'
 import './App.css'
@@ -1218,7 +1217,7 @@ function App() {
           </button>
         </nav>
 
-        <section className={`lesson-shell with-notebook ${outlineOpen ? 'outline-open' : ''}`}>
+        <section className={`lesson-shell ${outlineOpen ? 'outline-open' : ''}`}>
           <nav className="breadcrumbs" aria-label="Breadcrumb">
             <button onClick={openLearn}>All courses</button><span>/</span>
             <button onClick={() => { setPage('module'); scrollTop() }}>{activeModule.title}</button>
@@ -2338,8 +2337,8 @@ function App() {
               </div>
             </div>
           )}
+          {activeLesson.sources && <details className="lesson-sources"><summary>Sources and lesson update</summary><p>Updated {activeLesson.updatedAt}. Original teaching examples prepared with AI assistance; no independent banker review claimed.</p><ul>{activeLesson.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a></li>)}</ul></details>}
           </div>
-          <LessonNotebook lesson={activeLesson} step={step} value={notes[activeLesson.id] || ''} onChange={updateCurrentNote} error={noteSaveError} />
         </section>
 
         <LessonAssistant key={`${activeLesson.id}-${lessonStep}`} lesson={activeLesson} stepIndex={lessonStep} open={assistantOpen} onClose={() => setAssistantOpen(false)} />
