@@ -1,3 +1,4 @@
+import DailyTechnical from './components/DailyTechnical'
 import StudyRewards from './components/StudyRewards'
 import { availableTheme } from './utils/studyRewards.js'
 import StatementPreview from './components/StatementPreview'
@@ -2961,6 +2962,7 @@ function App() {
             <p className="local-note">Saved locally in this browser on this device. No account required.</p>
           </section>
         )}
+        <DailyTechnical onPractice={openInterviewQuestion} />
         <StudyRewards points={xp} theme={activeDesk.id} onTheme={chooseDeskTheme} />
         {deskSaveError && <p role="status">{deskSaveError}</p>}
         <section className="readiness-guide"><div><p className="eyebrow">Alongside your studies</p><h2>Put recruiting on the calendar.</h2></div><a className="primary-button" href="/recruiting-plan" onClick={event => followLink(event, () => setPage('recruiting-plan'))}>Open the sophomore recruiting plan →</a><p>Work on technicals, your resume, networking and applications in parallel, with concrete weekly outputs. Your study record tracks practice; completion alone does not certify interview readiness.</p></section>
