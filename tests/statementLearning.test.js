@@ -170,3 +170,31 @@ test('deferred-tax changed-case assessment follows book and tax profit independe
   assert.ok(taxLesson.steps.length >= 15)
   assert.ok(taxLesson.sources.every(source => new URL(source.url).protocol === 'https:'))
 })
+
+import { availableTheme, rewardProgress, deskThemes, dealBreaks } from '../src/utils/studyRewards.js'
+test('desk rewards honor exact thresholds without spending points or implying mastery', () => {
+  assert.equal(availableTheme('blue', 249).id, 'green')
+  assert.equal(availableTheme('blue', 250).id, 'blue')
+  assert.equal(availableTheme('plum', 1499).id, 'green')
+  assert.equal(availableTheme('plum', 1500).id, 'plum')
+  assert.equal(availableTheme('invalid', 2000).id, 'green')
+  assert.equal(rewardProgress(200).remaining, 50)
+  assert.equal(rewardProgress(250).next.id, 'clay')
+  assert.equal(rewardProgress(1500).percent, 100)
+  assert.equal(rewardProgress(1500).next, undefined)
+  assert.equal(rewardProgress(NaN).earned, 0)
+  assert.equal(new Set(deskThemes.map(theme => theme.id)).size, deskThemes.length)
+})
+test('desk preference uses existing timestamped backup and merge architecture', () => {
+  const local = { 'ibase-activity-drafts': JSON.stringify({ 'study-desk': JSON.stringify({ updatedAt: 10, payload: { theme: 'blue' } }) }) }
+  const remote = { 'ibase-activity-drafts': JSON.stringify({ 'study-desk': JSON.stringify({ updatedAt: 20, payload: { theme: 'clay' } }) }) }
+  const merged = mergeProgress(local, remote)
+  assert.ok(validSavedValue('ibase-activity-drafts', JSON.parse(merged['ibase-activity-drafts'])))
+  assert.equal(readDraft('study-desk', { getItem: key => merged[key] }).theme, 'clay')
+})
+test('deal-break keys match independent finance reasoning', () => {
+  assert.equal(dealBreaks[0].options[dealBreaks[0].correct], 'No new profit')
+  assert.equal(dealBreaks[1].options[dealBreaks[1].correct], `$${500 - 120 + 20}`)
+  assert.equal(dealBreaks[2].options[dealBreaks[2].correct], 'Lowers it')
+  assert.equal(dealBreaks[3].options[dealBreaks[3].correct], 'Cash falls; equipment rises')
+})

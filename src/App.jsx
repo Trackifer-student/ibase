@@ -1,3 +1,5 @@
+import StudyRewards from './components/StudyRewards'
+import { availableTheme } from './utils/studyRewards.js'
 import StatementPreview from './components/StatementPreview'
 import { progressStorage as localStorage } from './utils/progressStorage.js'
 import { useEffect, useState } from 'react'
@@ -296,6 +298,20 @@ function App() {
       ) || 0
     )
   })
+
+  const [deskTheme, setDeskTheme] = useState(() => readDraft('study-desk')?.theme || 'green')
+  const [deskSaveError, setDeskSaveError] = useState('')
+  const activeDesk = availableTheme(deskTheme, xp)
+  useEffect(() => {
+    document.documentElement.dataset.deskTheme = activeDesk.id
+    return () => { delete document.documentElement.dataset.deskTheme }
+  }, [activeDesk.id])
+  const chooseDeskTheme = id => {
+    if (availableTheme(id, xp).id !== id) return
+    setDeskTheme(id)
+    try { writeDraft('study-desk', { theme: id }); setDeskSaveError('') }
+    catch { setDeskSaveError('Color applied for this visit. Device storage could not save it.') }
+  }
 
   const [
     needsReview,
@@ -2268,6 +2284,8 @@ function App() {
               </p>
 
               <h1>{step.title}</h1>
+              <div className="finish-moment"><span aria-hidden="true">✓</span><p><strong>{completedLessons.includes(activeLesson.id) ? 'Back for another look. Good move.' : 'Another piece of the puzzle, in place.'}</strong><br />{completedLessons.includes(activeLesson.id) ? 'Review whenever you like. XP is awarded once per lesson.' : 'Continue below to save completion and collect 50 XP toward your next desk color.'}</p></div>
+
 
               <p className="lesson-lead">
                 <RichText
@@ -2707,7 +2725,7 @@ function App() {
             <article>
               <span>Learning points</span>
               <strong>{xp}</strong>
-              <p>earned on this device</p>
+              <p>toward desk color rewards</p>
             </article>
           </div>}
 
@@ -2918,7 +2936,7 @@ function App() {
               <div>
                 <span className="dashboard-label">Learning points</span>
                 <strong>{xp}</strong>
-                <p>earned on this device</p>
+                <p>toward desk color rewards</p>
               </div>
               <div>
                 <span className="dashboard-label">Review</span>
@@ -2943,12 +2961,14 @@ function App() {
             <p className="local-note">Saved locally in this browser on this device. No account required.</p>
           </section>
         )}
+        <StudyRewards points={xp} theme={activeDesk.id} onTheme={chooseDeskTheme} />
+        {deskSaveError && <p role="status">{deskSaveError}</p>}
         <section className="readiness-guide"><div><p className="eyebrow">Alongside your studies</p><h2>Put recruiting on the calendar.</h2></div><a className="primary-button" href="/recruiting-plan" onClick={event => followLink(event, () => setPage('recruiting-plan'))}>Open the sophomore recruiting plan →</a><p>Work on technicals, your resume, networking and applications in parallel, with concrete weekly outputs. Your study record tracks practice; completion alone does not certify interview readiness.</p></section>
         <details className="getting-started">
           <summary>How does learning on IBase work?</summary>
           <ol>
             <li><strong>Read and try.</strong> Work through explanations and examples, then check your understanding with practice questions.</li>
-            <li><strong>Finish the lesson.</strong> Use the final Next lesson or Back to module button to record completion and earn 50 learning points (XP).</li>
+            <li><strong>Finish the lesson.</strong> Use the final Next lesson or Back to module button to record completion and earn 50 XP toward optional desk colors. Repeating a lesson does not award extra XP.</li>
             <li><strong>Come back and review.</strong> Use Continue on the homepage for your next unfinished lesson. Open Review to revisit concepts that need practice.</li>
           </ol>
           <p>Notes, scores and completed lessons save in this browser. Optional account sync and progress backups help you keep them across devices. Clearing browser storage can remove unsynced work.</p>
