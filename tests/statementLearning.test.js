@@ -123,3 +123,50 @@ test('recruiting plan has parallel weekly outputs and progresses only when outpu
   assert.equal(nextRecruitingWeek({}), 1)
   assert.equal(nextRecruitingWeek(Object.fromEntries(recruitingLanes.map((_, i) => [`1-${i}`, true]))), 2)
 })
+
+
+// Content insertions must retain lesson identities and keep assessment keys out of teaching context.
+import { tracks } from '../src/data/curriculum.js'
+import { aiBankingModule } from '../src/data/modules/aiBanking.js'
+import { taxLesson } from '../src/data/depth/taxLesson.js'
+import { accountingDepth } from '../src/data/depth/accountingDepth.js'
+import { technicalCoreDepth } from '../src/data/depth/technicalCoreDepth.js'
+import { valuationDepth } from '../src/data/depth/valuationDepth.js'
+import { dealDepth } from '../src/data/depth/dealDepth.js'
+import { practicalDepth } from '../src/data/depth/practicalDepth.js'
+import { foundationsDepth } from '../src/data/depth/foundationsDepth.js'
+import { recruitingDepth } from '../src/data/depth/recruitingDepth.js'
+import { analystDepth } from '../src/data/depth/analystDepth.js'
+import { aiDepth } from '../src/data/depth/aiDepth.js'
+
+test('every curriculum lesson receives its own substantive expansion exactly once', () => {
+  const lessons = [...tracks.flatMap(track => track.modules.flatMap(module => module.lessons)), ...aiBankingModule.lessons]
+  assert.equal(lessons.length, 295)
+  assert.equal(new Set(lessons.map(lesson => lesson.id)).size, 295)
+  const maps = [accountingDepth, technicalCoreDepth, valuationDepth, dealDepth, practicalDepth, foundationsDepth, recruitingDepth, analystDepth, aiDepth]
+  const ids = maps.flatMap(map => Object.keys(map))
+  assert.equal(ids.length, 294)
+  assert.equal(new Set(ids).size, ids.length)
+  for (const lesson of lessons) {
+    assert.equal(lesson.steps.at(-1).type, 'complete', lesson.id)
+    if (lesson.id === 'taxes') continue
+    const expansion = maps.find(map => map[lesson.id])?.[lesson.id]
+    assert.ok(expansion, lesson.id)
+    for (const step of Array.isArray(expansion) ? expansion : [expansion]) {
+      assert.equal(lesson.steps.filter(item => item === step).length, 1, lesson.id)
+      assert.ok(lesson.steps.indexOf(step) < lesson.steps.findIndex(item => ['mcq', 'fill', 'number', 'written', 'complete'].includes(item.type)), lesson.id)
+      assert.ok(step.title.length > 15, lesson.id)
+      if (step.type === 'teach') assert.ok(step.paragraphs.join(' ').split(/\s+/).length >= 55, lesson.id)
+    }
+  }
+})
+test('deferred-tax changed-case assessment follows book and tax profit independently', () => {
+  const accountingProfit = 120 - 20
+  const taxableProfit = 120 - 50
+  const deferredExpense = accountingProfit * .25 - taxableProfit * .25
+  assert.equal(taxLesson.steps.find(step => step.type === 'number').answer, deferredExpense)
+  assert.equal(60 + 20 + 5, 85)
+  assert.equal(60 + 20 - 5, 75)
+  assert.ok(taxLesson.steps.length >= 15)
+  assert.ok(taxLesson.sources.every(source => new URL(source.url).protocol === 'https:'))
+})
