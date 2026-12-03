@@ -229,3 +229,24 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .daily-behavioral > .daily-technical { margin: 0 0 24px; }
 .daily-benchmark .policy-provider-links { margin-block: 18px; }
 .daily-benchmark .policy-provider-links a { color: var(--green); text-underline-offset: 4px; }
+
+/* Study outlines and the continuing company case use the existing paper/green identity. */
+.technical-study-notes { margin: 1.5rem 0; border-left: 3px solid var(--accent, #246149); padding: .4rem 0 .4rem 1.1rem; }
+.technical-study-notes h2 { font-size: 1.3rem; }
+.technical-study-notes li { margin: .65rem 0; line-height: 1.7; }
+.case-assumptions { font-size: .9rem; }
+.case-chapters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem 1.2rem; margin: 1.5rem 0; }
+.case-chapters a { color: inherit; text-underline-offset: .2em; font-size: .9rem; line-height: 1.5; }
+.case-chapters a[aria-current] { font-weight: 700; }
+.northstar-fields { display: grid; gap: 1.1rem; margin: 1.5rem 0; }
+.northstar-field { padding-bottom: 1rem; border-bottom: 1px solid var(--quiet-rule, #d7ddd7); }
+.northstar-field label { font-weight: 600; margin-bottom: .4rem; }
+.northstar-field small { display: inline-block; font-weight: 400; font-size: .9rem; }
+.northstar-course input, .northstar-course select { font: inherit; font-size: 1rem; padding: .7rem; max-width: 100%; border: 1px solid #87988b; border-radius: 4px; background: var(--card, #fff); color: inherit; }
+.northstar-course input { width: 14rem; }
+.northstar-course select { width: 100%; }
+.northstar-course textarea { box-sizing: border-box; min-height: 8rem; }
+.northstar-course h3 { font-size: 1.15rem; margin-top: 1.4rem; }
+.northstar-course .statement-table { min-width: 0; }
+.northstar-course .statement-table th, .northstar-course .statement-table td { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .case-chapters { grid-template-columns: 1fr; } .northstar-course .workshop-actions { align-items: stretch; } .northstar-course .statement-table { font-size: .9rem; } }

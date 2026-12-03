@@ -45,7 +45,7 @@ test('four existing routes retain IDs and get a workshop before completion', () 
     const lesson = accountingLessons.find(l => l.id === id)
     assert.ok(lesson)
     assert.equal(lesson.steps.filter(s => s.type === 'statement-workshop').length, 1)
-    assert.equal(lesson.steps.at(-2).type, 'statement-workshop')
+    assert.ok(lesson.steps.findIndex(s => s.type === 'statement-workshop') < lesson.steps.findIndex(s => s.type === 'complete'))
     assert.equal(lesson.steps.at(-1).type, 'complete')
   }
 })

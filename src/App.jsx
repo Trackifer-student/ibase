@@ -1,3 +1,4 @@
+import NorthstarCourse from './components/NorthstarCourse.jsx'
 import AIWorkflow from './components/AIWorkflow'
 import DailyTechnical from './components/DailyTechnical'
 import StudyRewards from './components/StudyRewards'
@@ -818,6 +819,7 @@ function App() {
     const result = saveLessonNote(localStorage, notes, activeLesson.id, value)
     setNotes(result.notes)
     setNoteSaveError(result.error)
+    return !result.error
   }
 
   /*
@@ -1310,10 +1312,12 @@ function App() {
             <p>Read each step and use the button below to continue. Try the questions and check the feedback. Notes saves your own reminders. Click highlighted terms for a definition.</p>
             <p>At the end, choose Next lesson or Back to module to save completion. Completed lessons and notes stay in this browser; unfinished lessons restore your saved step and draft answers. Feedback is checked again when you return.</p>
           </details>}
-          {step.type === 'ai-workflow' && <AIWorkflow key={activeLesson.id} caseId={step.caseId} onBack={() => changeLessonStep(lessonStep - 1)} onContinue={() => changeLessonStep(lessonStep + 1)} />}
+          {step.type === 'northstar-course' && <NorthstarCourse key={step.chapterId} chapterId={step.chapterId} onSaveNotes={text => updateCurrentNote(`${notes[activeLesson.id] || ''}\n\n${text}`.trimStart())} onBack={() => changeLessonStep(lessonStep - 1)} onContinue={() => changeLessonStep(lessonStep + 1)} />}
+          {step.type === 'ai-workflow'  && <AIWorkflow key={activeLesson.id} caseId={step.caseId} onBack={() => changeLessonStep(lessonStep - 1)} onContinue={() => changeLessonStep(lessonStep + 1)} />}
           {step.type === 'model-repair' && <ModelRepair onBack={() => changeLessonStep(lessonStep - 1)} onContinue={() => changeLessonStep(lessonStep + 1)} />}
           {step.type === 'statement-workshop' && <StatementWorkshop key={activeLesson.id} lessonId={activeLesson.id} onSaveSnapshot={text => updateCurrentNote(`${notes[activeLesson.id] || ''}\n\n${text}`.trimStart())} onBack={() => changeLessonStep(lessonStep - 1)} onContinue={() => changeLessonStep(lessonStep + 1)} />}
           {lessonStep === 0 && activeLesson.steps.some(item => item.type === 'ai-workflow') && <div className="lesson-card case-shortcut"><p>Try the analyst assignment with a source pack, prompt template and simulated AI draft.</p><button className="secondary-button" onClick={() => changeLessonStep(activeLesson.steps.findIndex(item => item.type === 'ai-workflow'))}>Open analyst workflow lab</button></div>}
+          {lessonStep === 0 && activeLesson.steps.some(item => item.type === 'northstar-course') && <div className="lesson-card case-shortcut"><p>Work through this topic using Northstar’s connected company case, with study notes and editable assignments.</p><button className="secondary-button" onClick={() => changeLessonStep(activeLesson.steps.findIndex(item => item.type === 'northstar-course'))}>Open Northstar assignment</button></div>}
           {lessonStep === 0 && activeLesson.steps.some(item => item.type === 'statement-workshop') && <div className="lesson-card case-shortcut"><p>Apply this lesson to Northstar Equipment and a real company’s statements.</p><button className="secondary-button" onClick={() => changeLessonStep(activeLesson.steps.findIndex(item => item.type === 'statement-workshop'))}>Open statement workshop</button></div>}
           {draftError && <p role="alert">{draftError}</p>}
           {/* INTRO */}
@@ -1396,6 +1400,7 @@ function App() {
                 )}
               </div>
 
+              {step.studyNotes && <section className="technical-study-notes" aria-label="Technical study notes"><h2>Keep in your notes</h2><ul>{step.studyNotes.map(note => <li key={note}>{note}</li>)}</ul><p><strong>Test yourself:</strong> Explain the worked example without looking, then change one assumption and trace the effect.</p><button className="secondary-button" onClick={() => updateCurrentNote(`${notes[activeLesson.id] || ''}\n\n${step.title}\n${step.studyNotes.map(note => `• ${note}`).join('\n')}\nMy explanation and changed-assumption example: `.trimStart())}>Add study outline to Notes</button><p>Open Notes to edit your outline and add your own explanation.</p>{noteSaveError && <p role="alert">{noteSaveError}</p>}</section>}
               {step.callout && (
                 <div className="plain-language">
                   <span>

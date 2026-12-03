@@ -1,3 +1,5 @@
+import { northstarChapters } from './northstarCourse.js'
+import { coreStudy } from './depth/coreStudy.js'
 import { analystDepth } from './depth/analystDepth'
 import { recruitingDepth } from './depth/recruitingDepth.js'
 import { foundationsDepth } from './depth/foundationsDepth.js'
@@ -1374,4 +1376,12 @@ export const tracks = [
 for (const track of tracks) for (const module of track.modules) for (const lesson of module.lessons) {
   const extension = technicalCoreDepth[lesson.id] || valuationDepth[lesson.id] || dealDepth[lesson.id] || practicalDepth[lesson.id] || foundationsDepth[lesson.id] || recruitingDepth[lesson.id] || analystDepth[lesson.id]
   if (extension) lesson.steps.splice(lesson.steps.findIndex(step => ['mcq','fill','number','written','complete'].includes(step.type)), 0, extension)
+}
+
+// Insert before completion, retaining all existing lessons, questions and completion IDs.
+for (const track of tracks) for (const module of track.modules) for (const lesson of module.lessons) {
+  const study = coreStudy[lesson.id]
+  const chapter = northstarChapters.find(item => item.lessonId === lesson.id)
+  const additions = [study, chapter && { type: 'northstar-course', chapterId: chapter.id, title: chapter.title }].filter(Boolean)
+  if (additions.length) lesson.steps.splice(lesson.steps.findIndex(step => step.type === 'complete'), 0, ...additions)
 }
