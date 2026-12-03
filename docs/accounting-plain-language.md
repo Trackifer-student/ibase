@@ -1,0 +1,9 @@
+# Accounting Foundations clarity pass — December 3, 2026
+
+Validated feedback: the accrual lesson said the company had not earned the “full” 1,200 without explicitly stating zero revenue before service begins or showing how the remaining promise is recorded. The dedicated deferred-revenue lesson already had the correct monthly arithmetic, but needed a clearer explanation before technical terms.
+
+Added topic-specific plain-language orientation and small examples immediately after the introduction in all 16 Accounting Foundations lessons, keeping deeper content. Updated the original 1,200 subscription example in both lessons. Added a payment/month-one/month-three/month-twelve worked timeline separating cumulative cash, earned revenue and deferred revenue, with explicit no-cost/no-tax assumptions. Three numeric checks address 300 cumulative earned revenue, 900 remaining liability and zero new cash when another prepaid month is delivered.
+
+Also corrected an adjacent ambiguity: receiving unused materials on supplier credit creates inventory and a payable, not automatically an expense. Existing lesson titles, routes, questions and completion IDs remain. Inserted steps use the existing safe position-migration logic and existing Notes/checking/assistant architecture.
+
+Validation: 82 tests, lint and production build pass. New tests cover all lesson orientations, deferred-revenue arithmetic including zero as a valid answer, and restoration of every pre-existing accounting step/unfinished response. Browser checks verified the plain explanation precedes technical detail, the complete timeline, rejection of 1,200 as earned revenue after three months, and acceptance of 900 remaining obligation and zero new cash. Existing bundle-size warning remains. No new financial-reporting framework, credentials or independent review is claimed.
