@@ -1,3 +1,4 @@
+import { advancedAssessments } from './advancedAssessments.js'
 // Independent assessment questions. Lesson quick checks are deliberately not reused.
 // Each module has three distinct questions per difficulty; no generated paraphrase fallback.
 const q = (lessonId, difficulty, prompt, options, correctIndex, explanation) => ({ lessonId, difficulty, type: 'single', prompt, options, correctIndex, explanation })
@@ -262,3 +263,5 @@ q('ai-hallucinations','hard','A fictional pack states EV 700; current debt 35; n
 m('ai-confidentiality','hard','A fictional firm approves Tool Y only for public-source research. A live client forecast is confidential; a market-data license prohibits external AI upload. Select all justified actions.', ['Withhold the live forecast even if the client name is removed','Upload licensed data because the tool is approved for some uses','Check license restrictions separately from tool approval','Ask the designated internal team about the restricted workflow before transmitting files'],[0,2,3],'Approval has a scope. Confidentiality, identifiability and content licenses remain separate checks, and clarification should precede a restricted transmission.')
 ]
 }
+
+for (const [moduleId, questions] of Object.entries(advancedAssessments)) quizBank[moduleId].push(...questions)

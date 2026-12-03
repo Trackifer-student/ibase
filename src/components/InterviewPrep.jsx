@@ -1,3 +1,4 @@
+import { interviewProbeGuides } from '../data/interviewFollowUps.js'
 import { progressStorage as localStorage } from '../utils/progressStorage.js'
 import { useEffect, useMemo, useState } from 'react'
 import {
@@ -5,7 +6,7 @@ import {
   interviewDifficulties,
   interviewQuestions,
 } from '../data/interviewQuestions'
-import { interviewProbes, rubricRating } from '../data/interviewProbes.js'
+import { interviewProbes, interviewRating } from '../data/interviewProbes.js'
 import { shuffle } from '../utils/quizBuilder'
 
 function InterviewPrep({ onBack, onLearn, initialQuestionId = null }) {
@@ -16,6 +17,7 @@ function InterviewPrep({ onBack, onLearn, initialQuestionId = null }) {
   const [currentQuestion, setCurrentQuestion] = useState(initialQuestion)
   const [answer, setAnswer] = useState('')
   const [probeAnswers, setProbeAnswers] = useState(['', ''])
+  const [followUpsCovered, setFollowUpsCovered] = useState([])
   const [criticalError, setCriticalError] = useState(false)
   const [revealed, setRevealed] = useState(false)
   const [coveredPoints, setCoveredPoints] = useState([])
@@ -56,7 +58,7 @@ function InterviewPrep({ onBack, onLearn, initialQuestionId = null }) {
 
   const resetAnswer = () => {
     setAnswer('')
-    setProbeAnswers(['', '']); setCriticalError(false)
+    setProbeAnswers(['', '']); setCriticalError(false); setFollowUpsCovered([])
     setRevealed(false)
     setCoveredPoints([])
     setListening(false)
@@ -176,7 +178,7 @@ function InterviewPrep({ onBack, onLearn, initialQuestionId = null }) {
     // This is a structured self-assessment, not automated AI grading.
     const total = currentQuestion.keyPoints.length
     const covered = coveredPoints.length
-    const { rating } = rubricRating(total, covered, criticalError)
+    const { rating } = interviewRating(currentQuestion, covered, criticalError, followUpsCovered)
 
     if (rating === 'weak') {
       markWeak(currentQuestion.id)
@@ -193,6 +195,8 @@ function InterviewPrep({ onBack, onLearn, initialQuestionId = null }) {
           covered,
           total,
           criticalError,
+          followUpsCovered: followUpsCovered.length,
+          requiredFollowUps: interviewProbeGuides(currentQuestion).length,
         },
       ]
 
@@ -264,11 +268,12 @@ function InterviewPrep({ onBack, onLearn, initialQuestionId = null }) {
               <strong>
                 {covered} / {total}
               </strong>
-              <span>rubric points covered ({percent}%)</span>
+              <span>main-answer rubric points covered ({percent}%)</span>
             </div>
 
+            <p>Guided follow-ups self-reported covered: {mockRatings.reduce((sum,item)=>sum+(item.followUpsCovered || 0),0)} / {mockRatings.reduce((sum,item)=>sum+(item.requiredFollowUps || 0),0)}. This is separate from main-answer coverage.</p>
             <p>
-              Questions below 75% rubric coverage or with a reported material error were added to your review
+              Questions below 75% main-answer coverage, missing guided follow-up coverage or with a reported material error were added to your review
               queue. Scores are based on the points you checked, not automatic grading. A high overall percentage does not cancel material errors; review each flagged question.
             </p>
 
@@ -388,16 +393,17 @@ function InterviewPrep({ onBack, onLearn, initialQuestionId = null }) {
                     <span>
                       {Math.round((coveredPoints.length / currentQuestion.keyPoints.length) * 100)}% covered
                       {' · '}
-                      {rubricRating(currentQuestion.keyPoints.length, coveredPoints.length, criticalError).rating === 'strong'
+                      {interviewRating(currentQuestion, coveredPoints.length, criticalError, followUpsCovered).rating === 'strong'
                         ? 'Meets review threshold'
                         : 'Add to review queue'}
                     </span>
                   </div>
                 </fieldset>
 
-                <label className="interview-rubric-point"><input type="checkbox" checked={criticalError} onChange={e => setCriticalError(e.target.checked)} /> My answer contained a material error (for example, reversing a cash-flow sign, confusing enterprise and equity value, or contradicting the core conclusion).</label>
+                {interviewProbeGuides(currentQuestion).length > 0 && <section className="interview-probe-review"><h2>Review the changed assumptions</h2><p>Compare your follow-up answers with these guides. Check an item only if you explained every listed point. These are self-reported checks, not an independent interview assessment.</p>{interviewProbeGuides(currentQuestion).map((probe,index)=><article key={probe.prompt}><h3>Follow-up {index+1}</h3><p>{probe.prompt}</p><p>{probe.benchmark}</p><ul>{probe.checks.map(check=><li key={check}>{check}</li>)}</ul><p><strong>Material error to watch for:</strong> {probe.criticalError}</p><label className="interview-rubric-point"><input type="checkbox" checked={followUpsCovered.includes(index)} onChange={()=>setFollowUpsCovered(current=>current.includes(index)?current.filter(item=>item!==index):[...current,index])}/>I explained all the listed points in follow-up {index+1} without a material error.</label></article>)}<p role="status">Follow-up coverage: {followUpsCovered.length} / {interviewProbeGuides(currentQuestion).length}</p></section>}
+                <label className="interview-rubric-point"><input type="checkbox" checked={criticalError} onChange={e => setCriticalError(e.target.checked)} /> My main answer or a follow-up contained a material error (for example, reversing a cash-flow sign, confusing enterprise and equity value, or contradicting the core conclusion).</label>
                 <div className="interview-self-grade">
-                  <p>Use the checklist to decide what to revisit. At least 75% coverage with no material error clears this question. A material error keeps it in review regardless of coverage.</p>
+                  <p>Use the checklist to decide what to revisit. At least 75% main-answer coverage, all supplied guided follow-ups covered and no material error meets the self-review threshold. A material error keeps the question in review regardless of coverage. Unguided follow-ups remain reflection prompts.</p>
                   <button
                     className="primary-button"
                     onClick={rateQuestion}
@@ -504,8 +510,7 @@ function InterviewPrep({ onBack, onLearn, initialQuestionId = null }) {
             <p className="eyebrow">REVIEW QUEUE</p>
             <h2>{weakIds.length} questions need work</h2>
             <p>
-              Questions scoring below 75% stay here until you cover enough
-              of their rubric points in a later attempt.
+              Questions stay here when main-answer coverage is below 75%, guided follow-up checks are incomplete or a material error is reported. Revisit the main answer and any supplied follow-up guides.
             </p>
           </div>
 
