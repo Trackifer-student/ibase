@@ -1,3 +1,4 @@
+import { dailyInterviewExpansion } from './dailyInterviewExpansion'
 import { interviewQuestionExpansion } from './interviewQuestionExpansion'
 
 export const interviewQuestions = [
@@ -371,6 +372,7 @@ export const interviewQuestions = [
     keyPoints: ['Higher financing cost', 'Lower debt capacity', 'Higher discount rates', 'Pressure on valuations and sponsor returns', 'Company-specific effects'],
   },
   ...interviewQuestionExpansion,
+  ...dailyInterviewExpansion,
 ]
 
 export const interviewCategories = [

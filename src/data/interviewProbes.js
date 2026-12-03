@@ -9,7 +9,7 @@ const probes = {
   Deals: ['What is the buyer paying for and what could go wrong?', 'What would you verify in the primary announcement or filing?'],
 }
 export function interviewProbes(question) {
-  return probes[question.category] || ['Which assumption does your answer depend on?', 'Give a counterexample where your conclusion would not hold.']
+  return question.followUps || probes[question.category] || ['Which assumption does your answer depend on?', 'Give a counterexample where your conclusion would not hold.']
 }
 export function rubricRating(total, covered, criticalError) {
   const percent = total ? Math.round(covered / total * 100) : 0

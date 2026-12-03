@@ -224,3 +224,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .ai-workflow details { padding: 14px 0; font-size: 14px; line-height: 1.8; }
 .ai-workflow summary { cursor: pointer; color: var(--green); }
 @media (max-width: 760px) { .ai-workflow .lesson-actions { flex-wrap: wrap; gap: 12px; } .ai-workflow .lesson-actions button { width: 100%; white-space: normal; } .ai-claim { padding: 12px; } }
+.daily-behavioral { margin: -24px 0 48px; border-block: 1px solid var(--quiet-rule); }
+.daily-behavioral > summary { padding: 20px 0; cursor: pointer; font-size: 14px; color: var(--green); }
+.daily-behavioral > .daily-technical { margin: 0 0 24px; }
+.daily-benchmark .policy-provider-links { margin-block: 18px; }
+.daily-benchmark .policy-provider-links a { color: var(--green); text-underline-offset: 4px; }

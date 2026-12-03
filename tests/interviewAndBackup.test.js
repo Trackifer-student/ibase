@@ -16,10 +16,10 @@ const backup = (data) => JSON.stringify({
   app: 'IBase', version: 1, exportedAt: '2026-10-14T00:00:00.000Z', data,
 })
 
-test('interview bank has 101 unique, substantive questions with valid scoring rubrics', () => {
-  assert.equal(interviewQuestions.length, 101)
-  assert.equal(new Set(interviewQuestions.map((question) => question.id)).size, 101)
-  assert.equal(new Set(interviewQuestions.map((question) => question.prompt)).size, 101)
+test('interview bank has 149 unique, substantive questions with valid scoring rubrics', () => {
+  assert.equal(interviewQuestions.length, 149)
+  assert.equal(new Set(interviewQuestions.map((question) => question.id)).size, 149)
+  assert.equal(new Set(interviewQuestions.map((question) => question.prompt)).size, 149)
   for (const question of interviewQuestions) {
     assert.ok(interviewCategories.includes(question.category), question.id)
     assert.ok(interviewDifficulties.includes(question.difficulty), question.id)
