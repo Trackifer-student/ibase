@@ -1,5 +1,5 @@
 import { quizBank } from '../data/quizBank.js'
-import { varyQuestion, chooseVariant } from '../data/quizVariants.js'
+import { varyQuestion, chooseVariant, VARIANT_COUNT } from '../data/quizVariants.js'
 
 export const extractModuleQuestions = module => (quizBank[module?.id] || []).map((question, index) => {
   const lesson = module.lessons.find(item => item.id === question.lessonId)
@@ -33,7 +33,7 @@ export const prepareQuestions = (bank, count, difficulty, variantHistory = {}) =
     if (!groups.has(question.moduleId)) groups.set(question.moduleId, [])
     groups.get(question.moduleId).push(question)
   }
-  const pools = shuffle([...groups.values()])
+  const pools = shuffle([...groups.values()]).map(pool => pool.sort((a,b) => Number(Boolean(a.challengeId)) - Number(Boolean(b.challengeId))))
   const selected = []
   while (selected.length < count && pools.some(pool => pool.length)) {
     for (const pool of pools) {
@@ -41,8 +41,15 @@ export const prepareQuestions = (bank, count, difficulty, variantHistory = {}) =
       if (pool.length) selected.push(pool.pop())
     }
   }
+  const caseVariants = new Map()
+  for (const template of selected.filter(item => item.caseId)) {
+    if (caseVariants.has(template.caseId)) continue
+    const previous = bank.filter(item => item.caseId === template.caseId).map(item => variantHistory[item.id])
+    const available = Array.from({length: VARIANT_COUNT}, (_, index) => index).filter(index => !previous.includes(index))
+    caseVariants.set(template.caseId, available.length ? available[Math.floor(Math.random()*available.length)] : chooseVariant(variantHistory[template.id]))
+  }
   return shuffle(selected).map(template => {
-    const question = varyQuestion(template, chooseVariant(variantHistory[template.id]))
+    const question = varyQuestion(template, template.caseId ? caseVariants.get(template.caseId) : chooseVariant(variantHistory[template.id]))
     if (question.type === 'number') return { ...question }
     const indices = question.type === 'multiple' ? question.correctIndices : [question.correctIndex]
     const records = shuffle(question.options.map((option, index) => ({ option, correct: indices.includes(index) })))

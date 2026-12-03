@@ -11,6 +11,7 @@ const defaultLevels = [
 
 function QuizRunner({ title, description, questionBank, onBack, storageKey, levelCounts, onMissedConcepts }) {
   const levels = useMemo(() => defaultLevels.map((level, index) => ({ ...level,
+    id: level.difficulty === 'hard' && questionBank.some(q => q.challengeId) ? 'hard-v3' : level.id,
     count: Math.min(levelCounts?.[index] ?? 10, questionBank.filter(question => question.difficulty === level.difficulty).length),
   })), [levelCounts, questionBank])
   const [quiz, setQuiz] = useState(null)
@@ -36,7 +37,10 @@ function QuizRunner({ title, description, questionBank, onBack, storageKey, leve
     const questions = prepareQuestions(questionBank, level.count, level.difficulty, history)
     if (!questions.length) return
     const updatedHistory = { ...history }
-    for (const question of questions) updatedHistory[question.id] = question.variantIndex
+    for (const question of questions) {
+      updatedHistory[question.id] = question.variantIndex
+      if (question.caseId) for (const related of questionBank.filter(item => item.caseId === question.caseId)) updatedHistory[related.id] = question.variantIndex
+    }
     variantHistory.current = updatedHistory
     try { localStorage.setItem('ibase-quiz-variants-v1', JSON.stringify(updatedHistory)) } catch { /* Quizzes remain usable without storage. */ }
     setQuiz({ level, questions })
@@ -65,6 +69,8 @@ function QuizRunner({ title, description, questionBank, onBack, storageKey, leve
       <h1 ref={heading} tabIndex={-1}>{title}</h1>
       <p className="page-intro">{description}</p>
       <p>New attempts vary the numbers and practice scenarios while testing the same skills at the same difficulty. These questions are separate from lesson quick checks. You can use a calculator and scratch paper.</p>
+      {questionBank.some(q => q.challengeId) && <p>Analyst Challenge includes linked company cases with changed assumptions and model-review tasks. Each question supplies all inputs; a mistake does not carry forward into another question. Updated challenge scores are separate from earlier versions.</p>}
+      {questionBank.some(q => q.challengeId) && typeof bestScores['hard-v2'] === 'number' && <p className="local-note">Earlier Analyst Challenge best (previous question bank): {bestScores['hard-v2']}%</p>}
       <p className="local-note">Best scores save in this browser on this device. New difficulty scores are separate from your previous quiz scores.</p>
       <div className="quiz-level-grid">{levels.map(level => <button className="quiz-level-card" key={level.id} disabled={!level.count} onClick={() => startQuiz(level)}>
         <span>{level.label}</span><strong>{level.count} questions</strong><p>{level.description}</p>
@@ -95,11 +101,11 @@ function QuizRunner({ title, description, questionBank, onBack, storageKey, leve
         <h2>Answer review</h2>
         {result.reviewed.map((question, index) => <article key={question.id}>
           <span>{index + 1}. {question.correct ? 'Correct' : 'Needs review'} · {question.lessonTitle}</span>
-          <p className="local-note">{question.scenario}</p>
+          <p className="local-note">{question.scenario}</p>{question.caseBrief && <p className="challenge-case-file">{question.caseBrief}</p>}
           <h3>{question.prompt}</h3>
           <p><strong>Your answer: </strong>{formatAnswer(question, question.selectedAnswer)}</p>
           <p><strong>Correct answer: </strong>{formatAnswer(question, correctAnswer(question))}</p>
-          <p>{question.explanation}</p>
+          <p>{question.explanation}</p>{reasoning[index] && <p><strong>Your reasoning (not automatically graded): </strong>{reasoning[index]}</p>}
           <a href={`/lesson/${question.lessonId}`}>Review lesson: {question.lessonTitle} →</a>
         </article>)}
       </div>
@@ -118,6 +124,7 @@ function QuizRunner({ title, description, questionBank, onBack, storageKey, leve
     <div className="quiz-question-card">
       <div className="quiz-question-meta"><span>{current.moduleTitle}</span><span>Question {questionIndex + 1} / {quiz.questions.length}</span></div>
       <p className="local-note">{current.scenario}</p><p className="local-note">This quiz samples knowledge, not job readiness. Saved best scores describe past attempts; question sets can change.</p>
+      {current.caseBrief && <section className="challenge-case-file" aria-label="Case file"><h2>Case file · all inputs supplied</h2><p>{current.caseBrief}</p><p>Use unrounded intermediate calculations. Each question is scored independently; do not carry a prior answer forward as a given.</p></section>}
       <h1 ref={heading} tabIndex={-1}>{current.prompt}</h1>
       {current.type === 'number' ? <div className="quiz-number-answer">
         <label htmlFor="quiz-number">Your answer ({current.unit})</label>
@@ -130,7 +137,7 @@ function QuizRunner({ title, description, questionBank, onBack, storageKey, leve
           <input type="checkbox" checked={selected?.includes(index) || false} onChange={() => select(selected?.includes(index) ? selected.filter(item => item !== index) : [...(selected || []), index])} /><span>{option}</span>
         </label>)}</div>
       </fieldset> : <div className="quiz-answer-grid" role="group" aria-label="Choose one answer">{current.options.map((option, index) => <button key={index} aria-pressed={selected === index} className={`quiz-answer ${selected === index ? 'selected' : ''}`} onClick={() => select(index)}><span>{String.fromCharCode(65 + index)}</span><p>{option}</p></button>)}</div>}
-      {current.difficulty === 'hard' && <label className="challenge-reasoning">Explain your approach before continuing (practice reflection, not automatically graded)<textarea value={reasoning[questionIndex] || ''} onChange={e => setReasoning(previous => ({ ...previous, [questionIndex]: e.target.value }))} /></label>}
+      {current.difficulty === 'hard' && <label className="challenge-reasoning">Explain your approach (optional reflection, not automatically graded)<textarea value={reasoning[questionIndex] || ''} onChange={e => setReasoning(previous => ({ ...previous, [questionIndex]: e.target.value }))} /></label>}
       <div className="quiz-nav-actions">
         <button className="secondary-button" onClick={() => move(-1)} disabled={questionIndex === 0}>← Previous</button>
         <button className="primary-button" disabled={!isAnswered(current, selected)} onClick={() => questionIndex === quiz.questions.length - 1 ? finishQuiz() : move(1)}>{questionIndex === quiz.questions.length - 1 ? 'Finish quiz' : 'Next question →'}</button>

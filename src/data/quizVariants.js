@@ -1,3 +1,4 @@
+import { advancedQuestion } from './advancedAssessments.js'
 // Six bounded, authored parameter sets per template. k is 1..6, not arbitrary noise.
 // Change only explicitly identified givens; derive the key and explanation together.
 const f = value => Number(value.toFixed(2)).toLocaleString('en-US', { maximumFractionDigits: 2 })
@@ -91,6 +92,7 @@ const contexts = {
 export const VARIANT_COUNT = 6
 export const varyQuestion = (question, variantIndex) => {
   if (!Number.isInteger(variantIndex) || variantIndex < 0 || variantIndex >= VARIANT_COUNT) throw new Error('Invalid question variant')
+  if (question.challengeId) return { ...question, ...advancedQuestion(question.challengeId, variantIndex) }
   const k = variantIndex + 1
   let next = { ...question, variantIndex }
   if (question.type === 'number') {
