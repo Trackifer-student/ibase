@@ -1,3 +1,4 @@
+import { accountingPlain, deferredRevenueTimeline, deferredRevenueChecks } from '../depth/accountingPlain.js'
 import { accountingDepth } from '../depth/accountingDepth.js'
 import { taxLesson } from '../depth/taxLesson.js'
 import { statementGuides } from '../statementCase.js'
@@ -334,10 +335,10 @@ export const accountingLessons = [
       },
       {
         type: 'worked',
-        eyebrow: 'CASE 2: EXPENSE BEFORE CASH',
+        eyebrow: 'CASE 2: PURCHASE BEFORE PAYMENT',
         title: 'A supplier delivers $4,000 of materials today and lets you pay next month.',
         scenario:
-          'The company has received the economic benefit, but the supplier has not yet been paid.',
+          'Assume the materials have arrived but remain unused in inventory. Inventory and the supplier bill both increase; receiving materials is not automatically an expense. The supplier has not yet been paid. Expense recognition depends on when the materials are used or sold.',
         workedSteps: [
           {
             label: 'Obligation',
@@ -373,17 +374,17 @@ export const accountingLessons = [
           {
             label: 'Revenue',
             text:
-              'The company has not yet earned the full $1,200 of revenue.',
+              'If service has not started, the company has earned $0 revenue, even though it received $1,200 cash. Being paid and doing the promised work are different events.',
           },
           {
             label: 'Balance sheet',
             text:
-              'The unearned amount is recorded as [[deferredRevenue|deferred revenue]], a liability.',
+              'Record the full $1,200 as [[deferredRevenue|deferred revenue]]: a liability meaning the company still owes twelve months of service. The cash is an asset; the unfinished promise is a liability.',
           },
           {
             label: 'Over time',
             text:
-              'As the company provides the service, deferred revenue declines and revenue is recognized.',
+              'Assuming equal service each month, earn $100 revenue per delivered month ($1,200 ÷ 12) and reduce deferred revenue by $100. After month one: cash collected is still $1,200, earned revenue totals $100, and service still owed is $1,100. Do not collect or count the sale again.',
           },
         ],
         takeaway:
@@ -1685,7 +1686,7 @@ export const accountingLessons = [
           {
             label: 'Day 1 cash',
             text:
-              'Cash increases by $1,200.',
+              'Cash increases by $1,200 because the customer paid. Revenue is $0 on that day because none of the twelve months of service has been delivered yet.',
           },
           {
             label: 'Day 1 liability',
@@ -1695,7 +1696,7 @@ export const accountingLessons = [
           {
             label: 'After one month',
             text:
-              'The company earns $100 of revenue.',
+              'The company has now delivered one of twelve equal months. It earns $100 of revenue: $1,200 ÷ 12. It has earned only the portion it has delivered, not the entire payment.',
           },
           {
             label: 'After one month balance sheet',
@@ -2273,4 +2274,13 @@ for (const lesson of accountingLessons) {
 for (const lesson of accountingLessons) {
   const extension = accountingDepth[lesson.id]
   if (extension) lesson.steps.splice(lesson.steps.findIndex(step => ['mcq', 'fill', 'number', 'written', 'statement-workshop', 'complete'].includes(step.type)), 0, ...extension)
+}
+
+// Plain-language orientation comes before the existing technical detail.
+for (const lesson of accountingLessons) {
+  if (accountingPlain[lesson.id]) lesson.steps.splice(1, 0, accountingPlain[lesson.id])
+  if (lesson.id === 'deferred-revenue') {
+    const index = lesson.steps.findIndex(step => ['mcq','fill','number','written','complete'].includes(step.type))
+    lesson.steps.splice(index, 0, deferredRevenueTimeline, ...deferredRevenueChecks)
+  }
 }
