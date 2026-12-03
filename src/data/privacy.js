@@ -1,4 +1,4 @@
-export const privacyUpdated = 'December 1, 2026'
+export const privacyUpdated = 'December 2, 2026'
 export const privacyContact = 'https://github.com/Trackifer-student/ibase/issues'
 export const privacySections = [
   { id: 'scope', title: 'Who operates IBase and what this covers', paragraphs: [
@@ -6,7 +6,7 @@ export const privacySections = [
     'You can study without an account. This policy distinguishes information kept on your device from information processed by hosting, authentication, sync and AI providers. It covers IBase’s practices; external websites and providers also have their own privacy policies.'
   ] },
   { id: 'information', title: 'Information handled by the service', paragraphs: ['The information involved depends on the features you choose:'], bullets: [
-    'Learning data: completed lessons, learning points, quiz scores and variants, review items, saved vocabulary, notes, unfinished answers and lesson position, recruiting checklists, daily technical responses, AI workflow reviews and handoffs, modeling activity and preferences such as your desk color.',
+    'Learning data: completed lessons, learning points, quiz scores and variants, review items, saved vocabulary, notes, unfinished answers and lesson position, recruiting checklists, daily technical and behavioral responses, AI workflow reviews and handoffs, modeling activity and preferences such as your desk color.',
     'Optional account information: an account identifier, email address and profile information supplied through Google sign-in to Supabase Auth. This can include a display name or profile image if provided by Google. IBase does not receive your Google password.',
     'Assistant requests: the question you submit, limited recent conversation history, the selected lesson and step, and relevant course content. Anything you type into a question can become part of the request, including personal information you choose to enter.',
     'Technical information: network requests, IP address, browser or device information, timestamps, request status and performance or security information processed in delivering and protecting the site.',

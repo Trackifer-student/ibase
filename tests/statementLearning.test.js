@@ -199,7 +199,7 @@ test('deal-break keys match independent finance reasoning', () => {
   assert.equal(dealBreaks[3].options[dealBreaks[3].correct], 'Cash falls; equipment rises')
 })
 
-import { localStudyDay, studyDayOrdinal, technicalRotation, dailyTechnicalBank, questionForStudyDay, dailySignature, restoreDailyAttempt } from '../src/utils/dailyTechnical.js'
+import { localStudyDay, studyDayOrdinal, technicalRotation, dailyTechnicalBank, dailyBehavioralBank, questionForStudyDay, dailySignature, restoreDailyAttempt } from '../src/utils/dailyTechnical.js'
 test('daily technical rotates through technical topics without repeats and handles local calendar boundaries', () => {
   assert.equal(localStudyDay(new Date(2026, 11, 1, 23, 59)), '2026-12-01')
   assert.equal(localStudyDay(new Date(2026, 11, 2, 0, 0)), '2026-12-02')
@@ -268,4 +268,50 @@ test('AI training calculations independently reconcile financial periods, debt c
  assert.equal(equity.toFixed(2), '515.84')
  assert.ok(aiWorkflowCases['ai-model-checking'].claims.some(claim => claim.usable && claim.text.includes(equity.toFixed(2))))
  assert.equal(800 - (40 + 260) - 20 - 10 + (50 - 10 - 15), 495)
+})
+
+import { dailyInterviewExpansion } from '../src/data/dailyInterviewExpansion.js'
+test('daily expansion adds original technical coverage and a separate optional behavioral bank', () => {
+ assert.equal(dailyInterviewExpansion.length, 48)
+ assert.equal(dailyInterviewExpansion.filter(question => question.category === 'Behavioral').length, 12)
+ assert.equal(dailyTechnicalBank.length, 119)
+ assert.equal(dailyBehavioralBank.length, 24)
+ assert.ok(dailyBehavioralBank.every(question => question.category === 'Behavioral'))
+ assert.ok(dailyTechnicalBank.every(question => question.category !== 'Behavioral'))
+ assert.equal(dailyInterviewExpansion.filter(question => question.specialty).length, 8)
+ for (const question of dailyInterviewExpansion) {
+   assert.equal(question.followUps.length, 2)
+   assert.ok(question.followUps.every(probe => probe.length > 15))
+   for (const reference of question.references || []) assert.equal(new URL(reference.url).protocol, 'https:')
+ }
+ const original = dailyTechnicalBank.find(question => !question.followUps)
+ assert.equal(dailySignature(original), JSON.stringify([original.id, original.prompt, original.strongAnswer, original.keyPoints]))
+ const day = '2026-12-02'
+ const technical = questionForStudyDay(day), behavioral = questionForStudyDay(day, dailyBehavioralBank)
+ assert.notEqual(technical.id, behavioral.id)
+ assert.deepEqual(restoreDailyAttempt(behavioral, day, { day, signature: dailySignature(technical), answer: 'Technical only', revealed: true }), { answer: '', revealed: false })
+})
+test('technical and behavioral answers remain independent in backup and concurrent sync', () => {
+ const day = '2026-12-02'
+ const make = (question, answer, updatedAt) => JSON.stringify({ updatedAt, payload: { day, signature: dailySignature(question), answer, revealed: true } })
+ const tech = make(questionForStudyDay(day), 'My technical reasoning', 10)
+ const behavioral = make(questionForStudyDay(day, dailyBehavioralBank), 'My real example', 20)
+ const merged = mergeProgress({ 'ibase-activity-drafts': JSON.stringify({ 'daily-technical': tech }) }, { 'ibase-activity-drafts': JSON.stringify({ 'daily-behavioral': behavioral }) })
+ assert.ok(validSavedValue('ibase-activity-drafts', JSON.parse(merged['ibase-activity-drafts'])))
+ const storage = { getItem: key => merged[key] }
+ assert.equal(readDraft('daily-technical', storage).answer, 'My technical reasoning')
+ assert.equal(readDraft('daily-behavioral', storage).answer, 'My real example')
+})
+test('new calculation benchmarks agree with independently computed figures', () => {
+ const answer = id => dailyInterviewExpansion.find(question => question.id === id).strongAnswer
+ assert.ok(answer('daily-acct-04').includes(String(60 + 10 - 80 - 20 + 10).replace('-', '−')))
+ assert.ok(answer('daily-corp-02').includes(((.8 * .12 + .2 * .06 * .75) * 100).toFixed(1) + '%'))
+ assert.ok(answer('daily-ma-01').includes((130 / 70).toFixed(3)))
+ assert.ok(answer('daily-lbo-02').includes(((2 ** (1/5) - 1) * 100).toFixed(1) + '%'))
+ assert.ok(answer('daily-lbo-03').includes(String(600 + 20 + 10 - 350)))
+ assert.ok(answer('daily-sector-03').includes(String(156 / 12 * 3)))
+ assert.ok(answer('daily-sector-04').includes(String(.2 * 500 - 40)))
+ assert.ok(answer('daily-sector-06').includes((36 / 1.3).toFixed(2)))
+ assert.ok(answer('daily-sector-07').includes((7.2 / .06).toFixed(0)))
+ assert.ok(answer('daily-sector-08').includes(((150 - 100) / 80 * 100).toFixed(1) + '%'))
 })
