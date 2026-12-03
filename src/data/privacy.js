@@ -1,5 +1,5 @@
-export const privacyUpdated = 'December 2, 2026'
-export const privacyContact = 'https://github.com/Trackifer-student/ibase/issues'
+export const privacyUpdated = 'December 3, 2026'
+export const privacyContact = 'mailto:ibasesupportline@gmail.com'
 export const privacySections = [
   { id: 'scope', title: 'Who operates IBase and what this covers', paragraphs: [
     'IBase is a free finance education website created and maintained by Zachary Blacher. This Privacy Policy explains how information is handled when you browse the site, study, save progress, use optional account sync, ask the lesson assistant a question or contact us.',
@@ -10,7 +10,7 @@ export const privacySections = [
     'Optional account information: an account identifier, email address and profile information supplied through Google sign-in to Supabase Auth. This can include a display name or profile image if provided by Google. IBase does not receive your Google password.',
     'Assistant requests: the question you submit, limited recent conversation history, the selected lesson and step, and relevant course content. Anything you type into a question can become part of the request, including personal information you choose to enter.',
     'Technical information: network requests, IP address, browser or device information, timestamps, request status and performance or security information processed in delivering and protecting the site.',
-    'Contact information: the content and public profile associated with a GitHub issue you choose to open. GitHub issues are public; avoid including private information.'
+    'Contact information: your email address, message and any attachments you choose to send to ibasesupportline@gmail.com. Support correspondence is processed through Gmail to respond to your request. Avoid sending unnecessary personal or confidential information.'
   ] },
   { id: 'local-storage', title: 'Browser storage and device-only study', paragraphs: [
     'Without enabled account sync, saved learning data is kept in local browser storage on your device. It is not automatically uploaded as a learning profile merely because you open a lesson. The site still makes ordinary hosting and analytics requests, and optional assistant requests are handled separately below.',
@@ -42,14 +42,14 @@ export const privacySections = [
     'IBase uses browser local storage for learning data and optional authentication/session state. Local storage is different from a cookie, but it still stores information on your device. Google, GitHub and other external services can use their own cookies or storage when you visit or sign in to them. Browser settings can clear or restrict storage; doing so may affect saved progress or sign-in.'
   ], links: [{ label: 'Cloudflare Web Analytics information', url: 'https://developers.cloudflare.com/web-analytics/' }] },
   { id: 'sharing', title: 'Providers and other disclosures', paragraphs: [
-    'Cloudflare provides hosting, request delivery, security, Web Analytics and the optional Workers AI assistant. Supabase provides optional account authentication and cloud progress storage. Google provides optional sign-in. GitHub processes any public issue you submit through the contact route. Each receives the information needed for the relevant feature rather than a single shared learning profile for every provider.',
+    'Cloudflare provides hosting, request delivery, security, Web Analytics and the optional Workers AI assistant. Supabase provides optional account authentication and cloud progress storage. Google provides optional sign-in. Google’s Gmail service processes email correspondence sent to the support address. Each receives the information needed for the relevant feature rather than a single shared learning profile for every provider.',
     'Saved cloud progress is intended to be accessed through the account it belongs to; the site does not publish your synced notes as public course content. Providers and authorized operators may process information to operate, secure and support their services. Do not treat cloud storage or a support request as a way to share confidential employer or client material.',
     'Information may also need to be disclosed when required by applicable law or a valid legal process, or where necessary to investigate abuse and protect the service or the rights and safety of others. Any such handling remains subject to applicable requirements.'
-  ], links: [{ label: 'Cloudflare Privacy Policy', url: 'https://www.cloudflare.com/privacypolicy/' }, { label: 'GitHub Privacy Statement', url: 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement' }] },
+  ], links: [{ label: 'Cloudflare Privacy Policy', url: 'https://www.cloudflare.com/privacypolicy/' }, { label: 'Google Privacy Policy (including Gmail)', url: 'https://policies.google.com/privacy' }] },
   { id: 'retention', title: 'How long information can remain', paragraphs: [
     'Browser learning data generally remains until you replace or remove it, your browser removes it, or the application changes how it is stored. Account caches and downloaded backup files are separate copies. Signing out, deleting one backup or clearing one browser does not necessarily remove other copies.',
     'Synced progress can remain associated with your account after you close the site or stop studying. The current application does not provide a self-service cloud-account deletion button. Use the contact route below to request account or cloud-progress deletion and arrange appropriate identity verification.',
-    'IBase does not save assistant conversations as a persistent chat history in the application. Hosting, authentication, security, analytics and provider backup records can follow different retention processes. Removal of provider backups and operational records follows the applicable provider processes and legal retention requirements.'
+    'Support emails may remain in the support mailbox as needed to address requests, maintain relevant records and meet applicable obligations. Contact us about deletion of correspondence. IBase does not save assistant conversations as a persistent chat history in the application. Hosting, authentication, security, analytics and provider backup records can follow different retention processes. Removal of provider backups and operational records follows the applicable provider processes and legal retention requirements.'
   ] },
   { id: 'choices', title: 'Your choices and control', paragraphs: ['You can choose how much of the optional service to use:'], bullets: [
     'Study without an account and leave optional cloud sync unused.',
@@ -61,7 +61,7 @@ export const privacySections = [
   ] },
   { id: 'rights', title: 'Privacy requests and applicable rights', paragraphs: [
     'Depending on where you live and which laws apply, you may have rights to request access to, correction of, a copy of or deletion of personal information, or to object to or restrict particular processing. These rights can have conditions and exceptions. Nothing in this policy limits rights provided by applicable law.',
-    'To raise a privacy request, open a general GitHub issue asking for a privacy contact without including private details. Appropriate verification may be needed before account information can be disclosed, corrected or deleted. Do not post verification documents in a public issue. Requests are reviewed and handled in accordance with applicable requirements.',
+    'To raise a privacy request, email ibasesupportline@gmail.com with a brief description of your request. Appropriate verification may be needed before account information can be disclosed, corrected or deleted. Do not email passwords or authentication codes; we will explain any necessary verification steps. Requests are reviewed and handled in accordance with applicable requirements.',
     'Where applicable, you may also contact the relevant privacy or data-protection authority. Requests about information controlled independently by Google, GitHub or another provider may need to be made directly to that provider.'
   ] },
   { id: 'security', title: 'Security and international processing', paragraphs: [
@@ -78,7 +78,7 @@ export const privacySections = [
     'Review this page when choosing optional features or returning after an update. Provider policies can change independently; the linked provider pages describe their current practices.'
   ] },
   { id: 'contact', title: 'Contact and privacy questions', paragraphs: [
-    'For questions about this policy or to ask how to make a privacy request, use IBase’s GitHub Issues page. It is the operator’s public contact route and may require a GitHub account.',
-    'Issues are public. State the type of request only and ask how to continue privately. Do not post passwords, authentication codes, email addresses, private notes, account records, documents, a child’s information or security-sensitive details. The Terms and Conditions explain the conditions for using the service.'
+    'For questions about this policy, privacy requests or support, email ibasesupportline@gmail.com. No GitHub account is required.',
+    'Include a brief description and only the information needed to respond. Do not send passwords, authentication codes, confidential documents or unnecessary sensitive information. The Terms and Conditions explain the conditions for using the service.'
   ] },
 ]
