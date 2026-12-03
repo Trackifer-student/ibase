@@ -1,5 +1,5 @@
-export const termsUpdated = 'December 1, 2026'
-export const termsContact = 'https://github.com/Trackifer-student/ibase/issues'
+export const termsUpdated = 'December 3, 2026'
+export const termsContact = 'mailto:ibasesupportline@gmail.com'
 export const termsSections = [
   { id: 'about', title: 'About IBase and these Terms', paragraphs: [
     'IBase is a free finance education website created and maintained by Zachary Blacher. In these Terms, “IBase,” “we,” “us” and “our” refer to the operator of this website; “you” refers to a person using it. These Terms cover the website, lessons, quizzes, interview practice, modeling exercises, downloadable learning materials and optional account and AI features.',
@@ -63,7 +63,7 @@ export const termsSections = [
     'Nothing in these Terms requires mandatory arbitration, waives a right to bring a class action or overrides protections provided by applicable consumer law. No specific court or governing-law jurisdiction is designated by this version.'
   ] },
   { id: 'contact', title: 'Questions and contact', paragraphs: [
-    'For questions about these Terms, content corrections, accessibility concerns or support, use the IBase GitHub Issues page linked below. GitHub is a separate service and may require an account to open an issue.',
-    'GitHub issues are public. Do not post passwords, authentication codes, private notes, personal account information, confidential documents or security-sensitive details. For a matter that needs private handling, describe the type of request without sensitive information and ask how to proceed privately.'
+    'For questions about these Terms, content corrections, accessibility concerns or support, email ibasesupportline@gmail.com using the link below. No GitHub account is required.',
+    'Include a brief description of your question and only the information needed to investigate it. Do not send passwords, authentication codes, confidential documents or other sensitive information. We may ask for appropriate verification before handling account-related requests.'
   ] },
 ]
