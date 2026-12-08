@@ -255,3 +255,30 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .interview-probe-review article { margin: 1.4rem 0; padding: 1rem 0; border-top: 1px solid var(--quiet-rule, #d7ddd7); }
 .interview-probe-review p, .interview-probe-review li { line-height: 1.75; }
 .interview-probe-review h3 { font-size: 1.15rem; }
+.study-tools-links, .study-tabs { display:flex; gap:1rem; flex-wrap:wrap; margin:1.5rem 0; }
+.study-tools-links a { padding:.8rem 1rem; border:1px solid currentColor; border-radius:4px; color:inherit; text-decoration:none; }
+.study-tools-page { max-width:900px; margin:0 auto; padding:2rem 1.25rem 4rem; }
+.study-tools-page p, .study-tools-page li { line-height:1.75; }
+.study-tools-page li { margin:.45rem 0; }
+.study-tools-page a { color:inherit; text-underline-offset:.2em; }
+.study-tools-page label { display:block; font-weight:600; margin:1rem 0 .5rem; }
+.study-tools-page select, .interview-page select { max-width:100%; font:inherit; padding:.75rem; }
+.study-session, .flashcard, .print-reference { border-top:1px solid var(--quiet-rule,#ced6cc); margin-top:1.5rem; padding-top:1.5rem; }
+.study-tabs button[aria-pressed=true] { background:#2b5843; color:white; }
+.interview-clock { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; border-block:1px solid var(--quiet-rule,#ced6cc); padding:1rem 0; margin:1rem 0; }
+.interview-clock strong { font-size:1.7rem; font-variant-numeric:tabular-nums; }
+.interview-clock p { flex-basis:100%; margin:0; }
+@media print {
+ body:has(.print-reference) * { visibility:hidden; }
+ body:has(.print-reference) .print-reference, body:has(.print-reference) .print-reference * { visibility:visible; }
+ body:has(.print-reference) .print-reference { position:absolute; inset:0; margin:0; padding:0; border:0; font:11pt/1.35 Georgia,serif; color:black; background:white; }
+ body:has(.print-reference) .print-reference p, body:has(.print-reference) .print-reference li { line-height:1.35; }
+ body:has(.print-reference) .print-reference a { text-decoration:none; }
+ @page { size:A4; margin:18mm; }
+}
+
+@media print {
+ body:has(.print-reference) .study-tools-page { max-width:none; margin:0; padding:0; }
+ body:has(.print-reference) .study-tools-page > :not(.print-reference), body:has(.print-reference) .site-footer { display:none; }
+ body:has(.print-reference) .print-reference { position:static; }
+}

@@ -1,3 +1,4 @@
+import InterviewClock from './InterviewClock.jsx'
 import { interviewProbeGuides } from '../data/interviewFollowUps.js'
 import { progressStorage as localStorage } from '../utils/progressStorage.js'
 import { useEffect, useMemo, useState } from 'react'
@@ -36,6 +37,7 @@ function InterviewPrep({ onBack, onLearn, initialQuestionId = null }) {
     }
   })
 
+  const [mockSeconds,setMockSeconds] = useState(120)
   const [mockQuestions, setMockQuestions] = useState([])
   const [mockIndex, setMockIndex] = useState(0)
   const [mockRatings, setMockRatings] = useState([])
@@ -43,6 +45,8 @@ function InterviewPrep({ onBack, onLearn, initialQuestionId = null }) {
   useEffect(() => {
     localStorage.setItem('ibase-interview-review', JSON.stringify(weakIds))
   }, [weakIds])
+
+  useEffect(() => () => window.speechSynthesis?.cancel(), [currentQuestion?.id])
 
   const filteredQuestions = useMemo(() => {
     return interviewQuestions.filter((question) => {
@@ -323,7 +327,9 @@ function InterviewPrep({ onBack, onLearn, initialQuestionId = null }) {
               <span>{currentQuestion.difficulty}</span>
             </div>
 
+            {screen === 'mock' && <InterviewClock key={`${mockIndex}-${currentQuestion.id}`} seconds={mockSeconds} active={!revealed} />}
             <h1>{currentQuestion.prompt}</h1>
+            {screen === 'mock' && typeof window.speechSynthesis !== 'undefined' && <button className="secondary-button" onClick={()=>{window.speechSynthesis.cancel();window.speechSynthesis.speak(new SpeechSynthesisUtterance(currentQuestion.prompt))}}>Read question aloud</button>}
 
             <p className="interview-hint">
               Answer as if you are in the interview. Reveal the benchmark, then
@@ -340,6 +346,7 @@ function InterviewPrep({ onBack, onLearn, initialQuestionId = null }) {
 
             <section className="interview-probes"><h2>Go one level deeper</h2><p>Try these follow-ups before revealing the benchmark. These are practice prompts, not automated grading.</p>{interviewProbes(currentQuestion).map((prompt, index) => <label key={prompt}>{prompt}<textarea aria-label={`Follow-up ${index + 1}`} value={probeAnswers[index]} onChange={e => setProbeAnswers(current => current.map((value, i) => i === index ? e.target.value : value))} /></label>)}</section>
             <div className="interview-answer-tools">
+              {voiceSupported && <p className="local-note">Optional browser dictation may process audio through your browser’s speech provider. IBase does not record or save audio. You can also speak aloud without dictation and use the rubric.</p>}
               {voiceSupported && (
                 <button
                   className="secondary-button"
@@ -487,12 +494,14 @@ function InterviewPrep({ onBack, onLearn, initialQuestionId = null }) {
 
           <article>
             <span>02</span>
-            <h2>Mock Interview</h2>
+            <h2>Timed Mock Interview</h2>
             <p>
               Eight mixed questions: behavioral, technical, and markets/deals.
               No hints until you reveal the benchmark.
             </p>
 
+            <label>Time per question<select value={mockSeconds} onChange={e=>setMockSeconds(Number(e.target.value))}><option value={60}>60 seconds</option><option value={90}>90 seconds</option><option value={120}>120 seconds</option><option value={180}>180 seconds</option></select></label>
+            <p>Answer out loud, type or use optional dictation. Each new question starts a timer; reveal the benchmark to enter self-review. No automatic voice grading.</p>
             <div className="mock-breakdown">
               <span>2 behavioral</span>
               <span>5 technical</span>

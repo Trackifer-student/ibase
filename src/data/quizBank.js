@@ -1,3 +1,4 @@
+import { expansionQuizBank } from './expansion/assessments.js'
 import { advancedAssessments } from './advancedAssessments.js'
 // Independent assessment questions. Lesson quick checks are deliberately not reused.
 // Each module has three distinct questions per difficulty; no generated paraphrase fallback.
@@ -265,3 +266,5 @@ m('ai-confidentiality','hard','A fictional firm approves Tool Y only for public-
 }
 
 for (const [moduleId, questions] of Object.entries(advancedAssessments)) quizBank[moduleId].push(...questions)
+
+Object.assign(quizBank, expansionQuizBank)
