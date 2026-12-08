@@ -27,6 +27,7 @@ function SiteFooter({
 
         <nav className="footer-links" aria-label="Footer navigation">
           <button onClick={onLearn}>Courses</button>
+          <a href="/study-tools">Study tools</a>
           <a href="/recruiting-plan">Recruiting plan</a>
           <button onClick={onInterview}>Interview practice</button>
           <button onClick={onLabs}>Modeling labs</button>

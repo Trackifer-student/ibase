@@ -1,3 +1,4 @@
+import { technicalExpansion, recruitingExpansion } from './expansion/index.js'
 import { northstarChapters } from './northstarCourse.js'
 import { coreStudy } from './depth/coreStudy.js'
 import { analystDepth } from './depth/analystDepth'
@@ -1385,3 +1386,6 @@ for (const track of tracks) for (const module of track.modules) for (const lesso
   const additions = [study, chapter && { type: 'northstar-course', chapterId: chapter.id, title: chapter.title }].filter(Boolean)
   if (additions.length) lesson.steps.splice(lesson.steps.findIndex(step => step.type === 'complete'), 0, ...additions)
 }
+
+tracks.find(track => track.id === 'technical').modules.push(...technicalExpansion)
+tracks.find(track => track.id === 'recruiting').modules.push(...recruitingExpansion)

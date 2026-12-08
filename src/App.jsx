@@ -1,3 +1,4 @@
+import StudyTools from './components/StudyTools.jsx'
 import NorthstarCourse from './components/NorthstarCourse.jsx'
 import AIWorkflow from './components/AIWorkflow'
 import DailyTechnical from './components/DailyTechnical'
@@ -131,7 +132,7 @@ const allEntries = [...lessonEntries, ...aiBankingModule.lessons.map(lesson =>
   ({ track: null, module: aiBankingModule, lesson }))]
 const routeFromPath = () => {
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
-  const pages = { '/recruiting-plan': 'recruiting-plan', '/': 'home', '/learn': 'learn', '/interview': 'interview',
+  const pages = { '/study-tools': 'study-tools', '/recruiting-plan': 'recruiting-plan', '/': 'home', '/learn': 'learn', '/interview': 'interview',
     '/ai': 'ai', '/vocabulary': 'vocabulary', '/review': 'review', '/search': 'search', '/backup': 'backup', '/labs': 'labs', '/privacy': 'privacy', '/terms': 'terms' }
   if (pages[path]) return { page: pages[path] }
   if (!/^\/(lesson|track|module)\/[^/]+$/.test(path)) return { page: 'not-found' }
@@ -379,6 +380,7 @@ function App() {
 
   useEffect(() => {
     const titles = {
+      'study-tools': 'Study Paths, Flashcards and Reference Sheets | IBase',
       'recruiting-plan': 'Sophomore Recruiting Plan | IBase',
       home: 'IBase | Learn Investment Banking from Zero',
       learn: 'Investment Banking Curriculum | IBase',
@@ -437,7 +439,7 @@ function App() {
   }, [page, activeTrack, activeModule, activeLesson, quizConfig])
 
   useEffect(() => {
-    const paths = { 'recruiting-plan': '/recruiting-plan', home: '/', learn: '/learn', interview: '/interview', ai: '/ai',
+    const paths = { 'study-tools': '/study-tools', 'recruiting-plan': '/recruiting-plan', home: '/', learn: '/learn', interview: '/interview', ai: '/ai',
       vocabulary: '/vocabulary', review: '/review', search: '/search', backup: '/backup', labs: '/labs', privacy: '/privacy', terms: '/terms' }
     const path = page === 'lesson' && activeLesson ? `/lesson/${activeLesson.id}`
       : page === 'module' && activeModule ? `/module/${activeModule.id}`
@@ -2708,6 +2710,7 @@ function App() {
             New to finance? Begin with Finance From Zero below and follow the lessons in order. Each course is divided into modules: small groups of lessons on one topic. Already know the basics? Browse or search for a topic.
           </p>
 
+          <div className="study-tools-links"><a href="/study-tools">Study paths, flashcards & one-page sheets</a><a href="/interview">Timed mock interview</a></div>
           {(completedCurriculumCount > 0 || xp > 0 || needsReview.length > 0 || resumeEntry) && <div className="learning-dashboard">
             <article>
               <span>CURRICULUM PROGRESS</span>
@@ -2815,6 +2818,8 @@ function App() {
   /*
     INTERVIEW PREP
   */
+
+  if (page === 'study-tools') return <main><StudyTools completedLessons={completedLessons} onBack={openLearn} />{renderFooter()}</main>
 
   if (page === 'interview') {
     return (

@@ -140,7 +140,7 @@ import { analystDepth } from '../src/data/depth/analystDepth.js'
 import { aiDepth } from '../src/data/depth/aiDepth.js'
 
 test('every curriculum lesson receives its own substantive expansion exactly once', () => {
-  const lessons = [...tracks.flatMap(track => track.modules.flatMap(module => module.lessons)), ...aiBankingModule.lessons]
+  const lessons = [...tracks.flatMap(track => track.modules.flatMap(module => module.lessons)), ...aiBankingModule.lessons].filter(lesson => !lesson.expansion2026)
   assert.equal(lessons.length, 295)
   assert.equal(new Set(lessons.map(lesson => lesson.id)).size, 295)
   const maps = [accountingDepth, technicalCoreDepth, valuationDepth, dealDepth, practicalDepth, foundationsDepth, recruitingDepth, analystDepth, aiDepth]

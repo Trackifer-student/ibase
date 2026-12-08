@@ -1,4 +1,4 @@
-export const privacyUpdated = 'December 3, 2026'
+export const privacyUpdated = 'December 8, 2026'
 export const privacyContact = 'mailto:ibasesupportline@gmail.com'
 export const privacySections = [
   { id: 'scope', title: 'Who operates IBase and what this covers', paragraphs: [
@@ -30,6 +30,7 @@ export const privacySections = [
     'Investigate reported problems and respond to support, correction or privacy requests.'
   ] },
   { id: 'assistant', title: 'The lesson assistant and local answer checks', paragraphs: [
+    'Optional interview dictation uses your browser’s speech-recognition feature, which may process audio through its speech-service provider. IBase does not record or store audio; recognized text appears in the current practice answer. You can speak aloud without dictation or type instead. Optional question readout uses browser speech synthesis. The mock timer runs on your device.',
     'Written-answer grading and the course’s predefined quiz and worksheet checks run in the browser. They do not require sending your saved learning profile to an AI model. Draft answers can still be saved locally and included in optional cloud sync.',
     'If you submit a question to the optional lesson assistant, it is sent to IBase’s Cloudflare Worker with up to two recent user/assistant exchanges, the lesson identifier and step. For ordinary teaching steps, the Worker sends your question, that limited history and relevant course content to Cloudflare Workers AI to generate a reply. On practice-question steps, the Worker substitutes a generic teaching request and does not forward your question or history to the AI model.',
     'Saved notes, scores, vocabulary and your learning profile are not automatically added to assistant requests. However, if you type or paste that information into an assistant question, the submitted text is part of the request. Do not submit confidential documents, passwords, sensitive personal information or information you lack permission to share.',
