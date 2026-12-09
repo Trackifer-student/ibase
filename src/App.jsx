@@ -1,3 +1,4 @@
+import { seoByPath, siteOrigin } from './data/seoRoutes.js'
 import StudyTools from './components/StudyTools.jsx'
 import NorthstarCourse from './components/NorthstarCourse.jsx'
 import AIWorkflow from './components/AIWorkflow'
@@ -432,9 +433,19 @@ function App() {
         'Read the terms and conditions for using IBase educational content.',
     }
 
+    const metadataPath = page === 'lesson' && activeLesson ? `/lesson/${activeLesson.id}` : page === 'module' && activeModule ? `/module/${activeModule.id}` : page === 'track' && activeTrack ? `/track/${activeTrack.id}` : ({home:'/',learn:'/learn',interview:'/interview',ai:'/ai','study-tools':'/study-tools','recruiting-plan':'/recruiting-plan',labs:'/labs',search:'/search',backup:'/backup',review:'/review',vocabulary:'/vocabulary',privacy:'/privacy',terms:'/terms'}[page])
+    const metadata = seoByPath.get(metadataPath)
+    const description = metadata?.description || descriptions[page] || descriptions.home
+    for (const [selector, attribute, value] of [
+      ['link[rel="canonical"]','href',siteOrigin + (metadata?.canonicalPath || metadataPath || '/')],
+      ['meta[name="robots"]','content',metadata?.indexable ? 'index,follow' : 'noindex,follow'],
+      ['meta[property="og:title"]','content',title],
+      ['meta[property="og:description"]','content',description],
+      ['meta[property="og:url"]','content',siteOrigin + (metadata?.canonicalPath || metadataPath || '/')],
+    ]) document.querySelector(selector)?.setAttribute(attribute,value)
     const meta = document.querySelector('meta[name="description"]')
     if (meta) {
-      meta.setAttribute('content', descriptions[page] || descriptions.home)
+      meta.setAttribute('content', description)
     }
   }, [page, activeTrack, activeModule, activeLesson, quizConfig])
 
