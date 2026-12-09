@@ -282,3 +282,22 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
  body:has(.print-reference) .study-tools-page > :not(.print-reference), body:has(.print-reference) .site-footer { display:none; }
  body:has(.print-reference) .print-reference { position:static; }
 }
+
+/* Footer destinations share one treatment, whether they navigate by link or button. */
+.footer-links :is(button, a) {
+ display: flex;
+ align-items: center;
+ min-height: 40px;
+ padding: 0;
+ background: transparent;
+ color: #50534d;
+ font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+ font-size: inherit;
+ font-weight: 700;
+ line-height: normal;
+ text-align: left;
+ text-decoration: none;
+ cursor: pointer;
+}
+.footer-links a:visited { color: #50534d; }
+.footer-links :is(button, a):is(:hover, :focus-visible) { color: #205544; text-decoration: none; }
