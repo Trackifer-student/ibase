@@ -48,6 +48,9 @@ jobs:
       - name: Statement learning and restoration tests
         run: npm run test:statements
 
+      - name: Complete test suite including SEO and curriculum extensions
+        run: node --experimental-loader ./tests/resolveJs.mjs --test tests/*.test.js
+
       - name: Build
         run: npm run build
 
